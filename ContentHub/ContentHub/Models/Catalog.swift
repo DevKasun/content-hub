@@ -69,7 +69,7 @@ enum ContentStatus: String, CaseIterable, Codable, Identifiable, Hashable {
 }
 
 enum Catalog {
-    static let topics = ["Hot", "Deep talk", "YT Short", "Updates/News", "Tutorial", "Vlog", "Product", "Behind the scenes"]
+    static let topics = ["Hot", "Deep talk", "YT Short", "Updates/News", "Tutorial", "Vlog", "Product", "Service", "Behind the scenes"]
     static let platforms = ["YouTube", "YouTube Shorts", "TikTok", "Instagram", "Facebook", "LinkedIn", "Blog"]
     static let formats = ["Long video", "Short or Reel", "Post", "Carousel", "Story", "Article"]
 }
