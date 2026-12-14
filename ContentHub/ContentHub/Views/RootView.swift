@@ -15,6 +15,9 @@ struct RootView: View {
         } detail: {
             ZStack {
                 Theme.bg.ignoresSafeArea()
+                if route == .dashboard {
+                    LiveSkyBackground().transition(.opacity)
+                }
                 ScrollView {
                     detailView
                         .padding(28)
@@ -22,6 +25,7 @@ struct RootView: View {
                         .frame(maxWidth: .infinity)
                 }
             }
+            .animation(.easeInOut(duration: 0.45), value: route == .dashboard)
         }
         .background(Theme.bg)
     }

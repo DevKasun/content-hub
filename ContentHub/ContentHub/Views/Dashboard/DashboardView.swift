@@ -16,12 +16,13 @@ struct DashboardView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: 26) {
             HStack(alignment: .lastTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(greeting), Kasun").font(.system(size: 24, weight: .bold)).foregroundStyle(Theme.text)
-                    Text("Here's where your content stands across all four brands.").foregroundStyle(Theme.muted)
+                    Text("Here's where your content stands across all four brands.").foregroundStyle(Theme.text.opacity(0.85))
                 }
+                .shadow(color: .black.opacity(0.45), radius: 6, y: 1)
                 Spacer()
                 HStack(spacing: 8) {
                     Button("💡 New idea") { ideaSheet = IdeaSheetTarget() }.buttonStyle(PillButtonStyle())
@@ -29,7 +30,7 @@ struct DashboardView: View {
                 }
             }
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 14) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 24) {
                 statCard(store.state.ideas.filter { !$0.used }.count, "Ideas waiting") { route = .ideas }
                 statCard(counts[.working] ?? 0, "Working on it") { route = .tracker }
                 statCard(counts[.scheduled] ?? 0, "Scheduled") { route = .tracker }
@@ -37,25 +38,28 @@ struct DashboardView: View {
             }
 
             LazyVGrid(columns: [GridItem(.flexible(minimum: 300)), GridItem(.flexible(minimum: 300))], alignment: .leading, spacing: 14) {
-                comingUpCard
-                byBrandCard
+                comingUpCard.frame(maxHeight: .infinity, alignment: .top)
+                byBrandCard.frame(maxHeight: .infinity, alignment: .top)
             }
 
             HStack {
                 Text("Fresh ideas").font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.text)
                 Spacer()
-                Button("See all") { route = .ideas }.buttonStyle(.plain).foregroundStyle(Theme.muted)
+                Button("See all") { route = .ideas }.buttonStyle(.plain).foregroundStyle(Theme.text.opacity(0.8))
             }
+            .shadow(color: .black.opacity(0.45), radius: 6, y: 1)
 
             let fresh = Array(store.state.ideas.filter { !$0.used }.sorted { $0.created > $1.created }.prefix(6))
             if fresh.isEmpty {
                 EmptyStateView(icon: "💡", title: "Your idea basket is empty", subtitle: "Drop ideas here the moment you get them.", action: { ideaSheet = IdeaSheetTarget() }, actionLabel: "Add your first idea")
             } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 14)], spacing: 14) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 14)], spacing: 30) {
                     ForEach(fresh) { idea in
                         IdeaCardView(idea: idea, onOpen: { ideaSheet = IdeaSheetTarget(ideaId: idea.id) }, onMakeContent: { contentSheet = ContentSheetTarget(contentId: $0.id) })
+                            .walkSurface()
                     }
                 }
+                .padding(.top, 8)
             }
 
             if store.state.lastBackup == nil && (store.state.ideas.count + store.state.contents.count) >= 5 {
@@ -66,8 +70,11 @@ struct DashboardView: View {
                     Button("Export backup") { route = .backup }.buttonStyle(PillButtonStyle())
                 }
                 .cardStyle()
+                .walkSurface()
             }
         }
+        .environment(\.glassSurfaces, true)
+        .overviewWalkers()
         .sheet(item: $ideaSheet) { target in
             IdeaEditorView(target: target, onMakeContent: { contentSheet = ContentSheetTarget(contentId: $0.id) }).environmentObject(store)
         }
@@ -86,6 +93,7 @@ struct DashboardView: View {
         }
         .buttonStyle(.plain)
         .cardStyle()
+        .walkSurface()
     }
 
     private var comingUpCard: some View {
@@ -105,7 +113,9 @@ struct DashboardView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+        .walkSurface()
     }
 
     private func contentLine(_ c: ContentItem, late: Bool) -> some View {
@@ -150,7 +160,9 @@ struct DashboardView: View {
             }
             .padding(.top, 4)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+        .walkSurface()
     }
 
     private func progressBar(_ items: [ContentItem]) -> some View {
