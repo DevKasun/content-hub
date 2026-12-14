@@ -36,19 +36,63 @@ enum Theme {
     static let danger = Color(hex: "#e11d48")
 }
 
+private struct GlassSurfacesKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// When true, cards and pill buttons render as Liquid Glass (used on the Overview, over its live background).
+    var glassSurfaces: Bool {
+        get { self[GlassSurfacesKey.self] }
+        set { self[GlassSurfacesKey.self] = newValue }
+    }
+}
+
+/// The card "panel": solid on most pages. Where `glassSurfaces` is on (the Overview, over its live
+/// background) it becomes a near-solid dark slab with a Liquid Glass edge, so data stays easy to read.
+struct CardSurface: ViewModifier {
+    var cornerRadius: CGFloat = 12
+    @Environment(\.glassSurfaces) private var glass
+
+    static let darkSlab = Color(hex: "#0b0d14").opacity(0.9)
+
+    @ViewBuilder func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        if glass {
+            if #available(macOS 26.0, *) {
+                content
+                    .background(Self.darkSlab, in: shape)
+                    .clipShape(shape)
+                    .glassEffect(.regular, in: shape)
+                    .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
+            } else {
+                content
+                    .background(Self.darkSlab, in: shape)
+                    .clipShape(shape)
+                    .overlay(shape.stroke(.white.opacity(0.12), lineWidth: 1))
+                    .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
+            }
+        } else {
+            content
+                .background(Theme.panel)
+                .clipShape(shape)
+                .overlay(shape.stroke(Theme.border, lineWidth: 1))
+        }
+    }
+}
+
 struct CardBackground: ViewModifier {
     var padding: CGFloat = 14
     func body(content: Content) -> some View {
         content
             .padding(padding)
-            .background(Theme.panel)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.border, lineWidth: 1))
+            .modifier(CardSurface())
     }
 }
 
 extension View {
     func cardStyle(padding: CGFloat = 14) -> some View { modifier(CardBackground(padding: padding)) }
+    func cardSurface(cornerRadius: CGFloat = 12) -> some View { modifier(CardSurface(cornerRadius: cornerRadius)) }
 
     func tagStyle(color: Color) -> some View {
         self
@@ -71,7 +115,23 @@ extension View {
 
 struct PillButtonStyle: ButtonStyle {
     var primary: Bool = false
-    func makeBody(configuration: Configuration) -> some View {
+    @Environment(\.glassSurfaces) private var glass
+
+    @ViewBuilder func makeBody(configuration: Configuration) -> some View {
+        if glass, #available(macOS 26.0, *) {
+            configuration.label
+                .font(.system(size: 13, weight: .medium))
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .foregroundStyle(primary ? .white : Theme.text)
+                .background(primary ? Theme.accent.opacity(0.9) : CardSurface.darkSlab, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .opacity(configuration.isPressed ? 0.85 : 1)
+        } else {
+            solidBody(configuration)
+        }
+    }
+
+    private func solidBody(_ configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 13, weight: .medium))
             .padding(.horizontal, 12).padding(.vertical, 7)

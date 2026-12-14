@@ -59,9 +59,7 @@ struct IdeaCardView: View {
         }
         .padding(14)
         .frame(minHeight: 180, alignment: .topLeading)
-        .background(Theme.panel)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.border, lineWidth: 1))
+        .cardSurface()
         .contentShape(Rectangle())
         .onTapGesture { onOpen() }
     }
