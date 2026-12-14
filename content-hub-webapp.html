@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Hub · DevKasun</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Cpath d='M30 32h40v8H30zM30 46h40v8H30zM30 60h26v8H30z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#ffffff; --panel2:#f1f3f8; --text:#151826; --muted:#6b7185; --faint:#9aa0b4;
+  --border:#e3e6ef; --accent:#6366f1; --accent-soft:#eef0ff; --danger:#e11d48; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  --c-devkasun:#3b82f6; --c-studio:#8b5cf6; --c-kasun:#10b981; --c-ayko:#f59e0b;
+  --radius:12px; color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0e1017; --panel:#161923; --panel2:#1d2130; --text:#e8eaf2; --muted:#9aa1b8; --faint:#6b7288;
+  --border:#272c3d; --accent:#818cf8; color-scheme:dark; --accent-soft:#232744; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;font-weight:700;font-size:15px}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#ec4899);display:grid;place-items:center;color:#fff;font-size:15px}
+.navlabel{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:14px 10px 6px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted);text-decoration:none;border:0;background:none;width:100%;text-align:left}
+.nav:hover{background:var(--panel2);color:var(--text)}
+.nav.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .ico{width:20px;text-align:center}
+.nav .count{margin-left:auto;font-size:12px;color:var(--faint)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.side-foot{margin-top:auto;padding:10px;font-size:12px;color:var(--faint);display:flex;flex-direction:column;gap:8px}
+.offline-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+main{padding:28px 32px 60px;min-width:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:16px;margin:0}
+h3{font-size:14px;margin:0}
+.sub{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--panel);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.danger{color:var(--danger)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.input,select.input,textarea.input{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:7px 10px;outline:none;min-width:0}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea.input{width:100%;resize:vertical;min-height:90px}
+.seg{display:inline-flex;background:var(--panel2);border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:5px 11px;border-radius:7px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--panel);color:var(--text);box-shadow:var(--shadow);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:16px}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat .n{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.stat .l{color:var(--muted);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.tag.brand{font-weight:600}
+.muted{color:var(--muted)}
+.faint{color:var(--faint)}
+.ideas{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.idea{padding:14px;display:flex;flex-direction:column;gap:9px;cursor:pointer;transition:transform .08s ease,border-color .1s}
+.idea:hover{border-color:var(--accent)}
+.idea .title{font-weight:600;font-size:14.5px}
+.idea .notes{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.idea .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.used{font-size:12px;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;border:1px solid var(--border);cursor:pointer;background:transparent}
+.used.yes{color:#059669;border-color:#a7f3d0;background:#ecfdf5}
+[data-theme="dark"] .used.yes{background:#0f2a22;border-color:#14532d;color:#34d399}
+.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--panel2);border-radius:var(--radius);padding:10px;min-height:300px;display:flex;flex-direction:column;gap:8px}
+.col.over{outline:2px dashed var(--accent);outline-offset:-2px}
+.colhead{display:flex;align-items:center;gap:8px;padding:4px 4px 6px;font-weight:600}
+.colhead .count{color:var(--faint);font-weight:500;margin-left:auto}
+.item{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 11px;cursor:grab;display:flex;flex-direction:column;gap:7px;box-shadow:0 1px 1px rgba(0,0,0,.03)}
+.item:hover{border-color:var(--accent)}
+.item.dragging{opacity:.45}
+.item .title{font-weight:600}
+.item .meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.addcol{border:1px dashed var(--border);background:transparent;border-radius:9px;padding:7px;color:var(--faint);cursor:pointer}
+.addcol:hover{color:var(--accent);border-color:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--border);border-left:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.cal .dow{padding:8px;font-size:12px;color:var(--faint);border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--panel2);text-align:center}
+.cal .day{min-height:108px;padding:6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.cal .day:hover{background:var(--panel2)}
+.cal .day.out{opacity:.45}
+.cal .day .num{font-size:12px;color:var(--muted)}
+.cal .day.today .num{background:var(--accent);color:#fff;border-radius:999px;width:22px;height:22px;display:grid;place-items:center;font-weight:700}
+.calitem{font-size:12px;padding:3px 6px;border-radius:6px;background:var(--panel2);border-left:3px solid var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.calitem.done{text-decoration:line-through;opacity:.7}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:12px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel2)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:var(--radius)}
+.empty .big{font-size:28px;margin-bottom:6px}
+.brandhead{display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;margin-bottom:18px;color:#fff;position:relative;overflow:hidden}
+.brandhead .emo{font-size:30px;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.brandhead h1{color:#fff}
+.brandhead .sub{color:rgba(255,255,255,.85)}
+.tabs{display:flex;gap:4px;margin-bottom:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--border)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:9px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;flex:none}
+.tabs button.on{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+.prompt{padding:14px;display:flex;flex-direction:column;gap:8px}
+.prompt pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--muted);max-height:120px;overflow:hidden;position:relative}
+.prompt.open pre{max-height:none}
+.overlay{position:fixed;inset:0;background:rgba(10,12,20,.45);display:grid;place-items:center;z-index:50;padding:16px;backdrop-filter:blur(2px)}
+.modal{background:var(--panel);border-radius:16px;width:min(620px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);border:1px solid var(--border)}
+.modal.wide{width:min(860px,100%)}
+.modal header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel);z-index:1}
+.modal .body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.modal footer{display:flex;gap:8px;justify-content:flex-end;padding:14px 18px;border-top:1px solid var(--border);position:sticky;bottom:0;background:var(--panel)}
+.modal footer .left{margin-right:auto;display:flex;gap:8px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;color:var(--muted);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--panel2);flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .badge{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 7px;border-radius:999px}
+.idea .thumb{margin:-4px -4px 2px;width:calc(100% + 8px)}
+.item .thumb{border-radius:7px}
+.mini{width:56px;height:32px;border-radius:5px;overflow:hidden;background:var(--panel2);flex:none}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.imgtile{position:relative;border-radius:9px;overflow:hidden;border:2px solid transparent;aspect-ratio:16/9;background:var(--panel2);cursor:zoom-in}
+.imgtile.cover{border-color:var(--accent)}
+.imgtile img{width:100%;height:100%;object-fit:cover;display:block}
+.imgtile .acts{position:absolute;inset:auto 4px 4px 4px;display:flex;gap:4px;justify-content:flex-end}
+.imgtile .acts button{border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;font-size:11.5px;padding:3px 7px;cursor:pointer}
+.imgtile .coverlbl{position:absolute;left:5px;top:5px;background:var(--accent);color:#fff;font-size:11px;padding:1px 7px;border-radius:999px}
+.drop{border:1.5px dashed var(--border);border-radius:10px;padding:14px;text-align:center;color:var(--muted);cursor:pointer;font-size:13px}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.fromidea{font-size:12px;color:var(--faint)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:70;display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;box-shadow:var(--shadow);font-size:13.5px}
+.mobilebar{display:none}
+.list-line{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer}
+.list-line:last-child{border-bottom:0}
+.list-line:hover{background:var(--panel2)}
+.list-line .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.progress{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;display:flex}
+.progress span{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.hint{font-size:12px;color:var(--faint)}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{display:none;position:fixed;inset:0 30% 0 0;z-index:40;height:100vh;box-shadow:var(--shadow)}
+  aside.open{display:flex}
+  .mobilebar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+  main{padding:18px 16px 60px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(4,260px)}
+  .cal .day{min-height:70px}
+  .calitem{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div class="mobilebar"><button class="btn sm" id="menuBtn" aria-label="Menu">☰</button><strong>Content Hub</strong></div>
+<div class="app">
+  <aside id="side"></aside>
+  <main id="main"></main>
+</div>
+<script id="seed" type="application/json">{"devkasunStyle": "Writing Style: Expository + Conversational\nStorytelling Style: Linear with Inverted Pyramid Elements\n\nFIRESHIP-LIKE VIDEO STYLE\nTo capture the \"Type-Safe Rebellion\" vibe and compete with top-tier tech YouTubers, use these pillars of presentation.\n\n1. The \"Code-as-Art\" Aesthetic\nInstead of showing raw VS Code screenshots, use a dedicated code-to-image/video tool (like Ray.so or Carbon) or a clean, custom-themed code editor component.\n- The Look: Dark mode, high contrast, using a premium font like JetBrains Mono or Fira Code.\n- Motion: Use \"Typewriter\" effects for code entry or subtle \"Glow\" highlights when the VO mentions a specific line (e.g., the loader or useSearch hook).\n- Context: Don't just show code; show the feedback loop. Record your screen showing a TypeScript error appearing instantly when you change a variable name. This \"proves\" the type-safety.\n\n2. The \"Blueprint\" Graph Style\nWhen explaining abstract concepts (Client-First vs. Server-First), avoid generic stock icons.\n- The Look: Use a \"Blueprint\" or \"Sketch\" aesthetic. Thin white lines on a dark blue/charcoal background.\n- Simplicity: Use simple geometric shapes to represent the Client (a laptop icon), the Server (a rack icon), and the Database (a cylinder).\n- Flow: Use animated dashed lines to show data moving. For \"TanStack Start,\" the lines should move fast and stay on the client side for navigation.\n\n3. High-Energy Editorial Pacing\nDevelopers have a high \"BS-meter.\" The style should be fast and information-dense.\n- Visual Punctuation: Every time you introduce a new concept (e.g., \"Split Adapters\"), slam a large, bold text overlay on the screen for 1 second.\n- B-Roll: Use screen recordings of the TanStack documentation or the \"Release Candidate\" GitHub announcement to ground the video in reality.\n- The \"X\" (Twitter) Factor: Occasionally overlay a screenshot of a tweet from Tanner Linsley or other community leaders to show the \"hype\" you mentioned in the hook.\n\n4. Technical Presentation Tips\n- No Code Explanations: Don't explain the syntax. Instead, talk about the benefit.\n- Instead of: \"Here we are importing Zod and defining a schema.\"\n- Try: \"This schema is your first line of defense against broken URLs.\"\n- The \"Zoom\" Technique: When showing code blocks, zoom in on the specific function you are talking about. Never show a 50-line file on screen at once; it overwhelms the viewer.\n", "devkasunPrompts": [{"title": "Topic Research", "category": "Research", "body": "Act as my research assistant for a weekly roundup on modern web development. In the last 7 days (use exact dates), find and summarize the most important updates across JavaScript/TypeScript, frontend frameworks (React, Next.js, Angular, Vue, Svelte, Solid, etc.), build tools (Vite, Turbopack, Webpack, esbuild, SWC, Bun, etc.), runtimes (Node.js, Deno, Bun), CSS and browser features (Chromium, Firefox, WebKit), Web Platform APIs, performance/security, edge/serverless platforms (Vercel, Netlify, Cloudflare, AWS, etc.), and notable libraries (Tailwind, tRPC, TanStack, Prisma, etc.). For each item: give a one-sentence summary with version numbers or dates, why it matters for developers, and an official source link. Prioritize official release notes, RFCs, MDN/Chrome/Firefox/WebKit posts, and GitHub repos. Exclude rumors, old content, and generic tutorials. End with a short \"What to watch next week\" section based on roadmaps or open RFCs."}, {"title": "Weekly Web Dev & AI Research Prompt", "category": "Research", "body": "**Role:** Expert Research Assistant for a Modern Web Development Content Creator.\n**Timeframe:** The last 7 days\n\n## Instructions\nFind and summarize the most important updates across the following categories. Prioritize official release notes, RFCs, engineering blogs (Chrome, WebKit, Vercel), and GitHub repositories.\n\n### Categories to Monitor\n1. **Core Web Platform:** JS/TS, Frontend Frameworks (React 19+, Next.js, TanStack, Vue/Nuxt, Svelte), and CSS/Browser features (Baseline 2026).\n2. **Runtimes & Build Tools:** Bun, Deno, Node.js, Vite/Rolldown, and Tauri 2.0.\n3. **The \"Agentic\" Stack:** Updates to AI Coding Agents (Cursor, GitHub Copilot, Zed), and the Model Context Protocol (MCP) ecosystem.\n4. **AI-Native Development:** Vercel AI SDK, v0/Bolt.new features, and LLM-integration libraries (LangChain.js, etc.).\n5. **Data & Cloud:** Local-first architecture (PGLite, ElectricSQL), Edge/Serverless (Vercel, Cloudflare, AWS), and Type-safe ORMs (Drizzle, Prisma).\n6. **Cross-Platform:** Expo Router (Mobile) and Tauri (Desktop).\n\n### Output Format for Each Item\n* **Summary:** A one-sentence summary including version numbers or release dates.\n* **The Content Angle:** Why this matters specifically for a YouTube/TikTok developer audience (e.g., \"Saves 50% boilerplate,\" \"Makes [Old Tech] obsolete\").\n* **Official Source:** A direct link to the source.\n\n---\n\n### Exclusions\n* No rumors or \"leaks.\"\n* No generic tutorials or opinion listicles.\n* No content older than 7 days.\n\n### Summary Section\n**End the response with a \"Google Trends Forecast\":** List 3 topics from this week's updates that are likely to spike in search volume and would make for high-performing video titles."}, {"title": "Web Dev Topic Question Generator", "category": "Questions", "body": "Input format:\nTOPIC: [Main topic]\n\nGenerate 10 thematic aspects based on:\n1. Fundamental concepts and history\n2. Technical implementation details\n3. Each major alternative/framework\n4. Migration and comparison points\n5. Future trends\n\nFor each aspect, create 10 questions covering:\n1. Core concepts\n2. Features\n3. History/context\n4. Technical details\n5. Practical usage\n6. Common challenges\n7. Best practices\n8. Comparison with alternatives\n9. Performance considerations\n10. Advanced applications\n11. Future directions\n\nFor framework-specific sections, emphasize:\n- Unique features\n- Setup process\n- Migration path\n- Performance metrics\n- Community support\n- Production readiness\n\nOutput format:\n\nTHEMATIC ASPECTS\n\nI. [Theme 1 Name]\nII. [Theme 2 Name]\n[...continue through XV]\n\nRESEARCH QUESTIONS\n\nI. [Theme 1 Name]\n1.1 [Question focusing on core concept]\n1.2 [Question about basic implementation]\n[...continue to 1.10]\n\nII. [Theme 2 Name]\n2.1 [Question]\n[...continue pattern through all 15 themes]\n\nFor tool comparison topics, ensure questions address:\n- Setup differences\n- Developer experience\n- Build performance\n- Runtime performance\n- Community ecosystem"}, {"title": "Generating Questions", "category": "Questions", "body": "Topic: [topic]\n\nGenerate a comprehensive question list following these rules:\n\n- No links or references in the output\n- Focus on clear, standalone questions\n- Avoid citations or external sources\n1. Key Themes (Top 10):\nList the 10 most important aspects of this topic, ranked by relevance\n2. Questions for Each Theme:\nFor each theme above, generate 10 questions that:\n    - Start with basic concepts and progress to advanced ideas\n    - Include both theoretical understanding and practical applications\n    - Consider current trends and real-world impact\n    - Connect to related fields and industries\n    - Must be self-contained without referencing external sources\n\nOutput format:\n\nTHEMATIC ASPECTS\n\nI. [Theme 1 Name]\nII. [Theme 2 Name]\n[...continue through XV]\n\nRESEARCH QUESTIONS\n\nI. [Theme 1 Name]\n1.1 [Question focusing on core concept]\n1.2 [Question about basic implementation]\n[...continue to 1.10]\n\nII. [Theme 2 Name]\n\n2.1 [Question]\n[...continue pattern through all 15 themes]\n\nNotes:\n\n- Make questions clear and specific\n- Avoid yes/no questions\n- Focus on actionable insights\n- Include both current state and future possibilities\n- Do not include any URLs, citations, or reference links\n- Questions should be valuable without external resources"}, {"title": "Code focus Question Generation", "category": "Questions", "body": "Topic: [Insert Topic]\n\nGenerate a comprehensive question list for in-depth technical research and learning.\n\n## Structure Requirements\n\n### Thematic Coverage\nCreate exactly 15 major themes that progress logically:\n1. Fundamentals & History\n2. Technical Architecture\n3. Core Features\n4. Comparisons with Alternatives\n5. Migration & Adoption\n6. Development Workflow\n7. Performance & Optimization\n8. Community & Ecosystem\n9. Production & Best Practices\n10. Troubleshooting & Common Issues\n11. Advanced Use Cases\n12. Security & Reliability\n13. Future & Roadmap\n14. Integration & Data Layer\n15. Developer Experience\n\n### Question Distribution Per Theme\nEach theme must contain exactly 10 questions following this progression:\n- Questions 1-3: Foundational concepts and basics\n- Questions 4-6: Implementation patterns and technical details\n- Questions 7-8: Advanced techniques and optimization\n- Questions 9-10: Real-world scenarios and production concerns\n\n### Formatting Rules\n- Use decimal numbering: 1.1, 1.2, ..., 15.10\n- Each question must be actionable and specific\n- Questions should build upon each other within themes\n- Focus on practical, demonstrable knowledge\n- Include both \"how-to\" and \"what/why\" question types\n\n## Question Quality Standards\n\n### Technical Depth\n- Avoid generic questions that apply to all technologies\n- Include implementation-specific details\n- Reference concrete patterns, not abstract concepts\n- Ask about measurable outcomes where applicable\n\n### Practical Focus\n- Emphasize hands-on scenarios over theory\n- Include debugging and troubleshooting aspects\n- Cover real-world constraints and trade-offs\n- Address both development and production contexts\n\n### Progressive Complexity\n- Start each theme with accessible entry points\n- Build toward expert-level considerations\n- Include both common and edge-case scenarios\n- Balance breadth with actionable depth\n\n## Output Format\n\n### THEMATIC ASPECTS\nI. [Theme 1 Name]\nII. [Theme 2 Name]\n[...continue through XV]\n\n### RESEARCH QUESTIONS\nI. [Theme 1 Name]\n1.1 [Question focusing on core concept]\n1.2 [Question about basic implementation]\n[...continue to 1.10]\n\nII. [Theme 2 Name]\n2.1 [Question]\n[...continue pattern through all 15 themes]\n\nEnsure the final output contains exactly 150 questions (15 themes x 10 questions each)."}, {"title": "Remove semantically duplicate questions", "category": "Questions", "body": ""}, {"title": "Answers to the questions", "category": "Answers", "body": "Give comprehensive answers to the given questions with detailed explanations and practical examples.\n\n## Context:\n[context/title/subject]\n\n## Requirements:\n- Provide clear, detailed explanations for each answer\n- Include relevant code examples when applicable, with step-by-step explanations\n- Structure code examples with:\n  - Brief introduction to what the code demonstrates\n  - Well-commented code blocks\n  - Line-by-line or section-by-section explanation following the code\n  - Expected output or results when relevant\n- Break down complex concepts into digestible parts\n- Use clear formatting with proper spacing and indentation for readability\n\n## Output Format:\n- Use plain text formatting (no markdown syntax)\n- Organize content with clear headings using ALL CAPS or dashes\n- Use spacing, indentation, and line breaks for structure\n- No citations or external links\n- Focus on practical understanding through examples\n\n## Code Example Structure:\nWhen including code examples, follow this pattern:\n\nPURPOSE: Brief description of what the example demonstrates\n\nCODE:\n    // Well-commented code here\n    function example() {\n        // Clear comments explaining each step\n        return result;\n    }\n\nEXPLANATION:\n- Break down what each part does\n- Explain the logic and reasoning\n- Mention any important concepts or patterns used\n- Include expected output or behavior"}, {"title": "Generate VO Script", "category": "Script", "body": "Create a YouTube voice-over script based on [research note] for a 6-12 minute video about [topic], targeting a 16-35-year-old audience interested in modern web technologies.\n\nWriting Style:\n1. Use a blend of Expository and Conversational styles:\n   - Expository: Explain technical concepts clearly and factually, using simple, pronounceable words to ensure accessibility for young developers.\n   - Conversational: Adopt a friendly, relatable tone as if talking to a peer, using phrases like \"let's check this out\" or \"you've probably seen this issue.\"\n   - Include simple analogies to explain complex ideas (e.g., \"Think of a runtime like a car engine\").\n   - Avoid jargon unless explained in plain terms (e.g., \"JIT compilation? It's like a chef prepping ingredients faster\").\n   - Eliminate filler words and redundant phrases - every sentence should deliver value or advance understanding.\n   - Use natural conversational transitions instead of article-style introductions. Replace formal phrases like \"A note on [topic]:\" or \"It's important to mention:\" with conversational lead-ins such as:\n     - \"Now, a quick heads-up about...\"\n     - \"Here's something you need to know about...\"\n     - \"Let's talk about [topic] for a moment...\"\n     - \"You might be wondering about...\"\n     - \"But here's a crucial point about...\"\n     - \"Speaking of [topic]...\"\n   - Ensure all paragraph openings sound like natural speech patterns someone would use when explaining concepts to a friend.\n\nStorytelling Style:\n2. Follow a Linear structure with Inverted Pyramid elements:\n- Linear: Organize the script in a clear, step-by-step flow: hook, context, main explanation, use cases, and conclusion.\n- Inverted Pyramid: Within each section, lead with the most impactful fact or benefit (e.g., \"Bun.js starts 4x faster than Node.js\"), followed by supporting details.\n- Start with a hook that highlights the topic's value (e.g., \"What if your app could start in milliseconds?\").\n- End with a call to action (e.g., \"Try this out and share your thoughts in the comments!\").\n\nContent Requirements:\n3. Structure the script for a 5-8 minute video, divided into 4-6 sections (e.g., intro, features, use cases, conclusion), with approximate timestamps for each.\n4. Include technical details from the research note, simplified for beginners but accurate for experienced developers.\n5. For key technical concepts, use a three-part explanation:\n- Describe the concept in plain English.\n- Provide a short code snippet or example (if applicable) with brief comments to clarify.\n- Use a relatable analogy or real-world application to reinforce understanding.\n\n6. Incorporate engagement elements:\n   - Ask rhetorical questions to address audience pain points (e.g., \"Tired of slow build times?\").\n   - Highlight before/after scenarios to show the topic's impact (e.g., \"Before Bun.js, you waited for npm; now, it's instant.\").\n   - Summarize key takeaways at the end of major sections.\n7. Content Density Guidelines:\n   - Every sentence must either teach something new, solve a problem, or demonstrate practical value.\n   - Replace generic transitions with content-rich connectors that advance the topic.\n   - Use real-world examples that directly relate to the audience's development challenges.\n   - Cut introductory phrases like \"So basically,\" \"What I mean is,\" or \"Let me explain\" - jump straight to the explanation.\n8. Content Source Restriction:\n   - Base all content, examples, code snippets, and technical details exclusively on information provided in the research note.\n   - Do not introduce external examples, statistics, or technical details not present in the research note.\n   - If analogies are needed for explanation, create them based on concepts already mentioned in the research note.\n9. Code Explanation Guidelines:\n   - For every code snippet, provide a brief setup context before showing the code (e.g., \"Here's how simple migration can be. On the left, your typical Node.js setup. On the right, the same project running on Bun.\")\n   - After each code block, include 2-3 bullet points explaining what changed or what the code demonstrates.\n   - Use comparative language when showing before/after scenarios (\"Notice what changed? Just two things...\")\n   - For complex code, break down the explanation into numbered steps (Step 1: The Change, Step 2: What This Means).\n   - End code explanations with the practical impact or benefit (e.g., \"That simple change gives you 4x faster startup\").\n   - Keep code explanations concise, aiming for under 30 seconds of speaking time.\n10. Voice-Over Natural Flow:\n   - Write all content as if you're speaking directly to one person, not writing an article.\n   - Use conversational paragraph starters that guide the listener naturally from one point to the next.\n   - Avoid formal written transitions like \"Furthermore,\" \"Additionally,\" or \"It should be noted that\".\n   - Test each paragraph opening by reading it aloud - if it sounds like something you'd naturally say in conversation, keep it.\n   - Use bridging phrases that acknowledge the listener's likely thoughts or questions (e.g., \"You might be thinking...\" or \"Now you're probably wondering...\").\n\nTone and Audience:\n11. Target 16-35-year-old developers and tech enthusiasts, using a friendly, energetic tone that feels like a conversation with a knowledgeable friend.\n12. Balance 60% expository (clear, technical explanations), 30% conversational (engaging, relatable commentary), and 10% motivational (inspiring action or curiosity).\n13. Cite the research note lightly for credibility (e.g., \"I dug into the data, and here's what I found...\").\n\nScript Production Notes:\n14. Visual Cues: Include [SCREEN: Description] markers before code snippets or other visuals should appear.\n15. Pacing Notes: Add guidance for natural pauses [PAUSE], emphasis points [EMPHASIS], and transition phrases between sections using markers like [SLOW] or [FAST].\n16. Code Presentation Format:\n- Include [SCREEN: Description] markers before code snippets to indicate visual setup.\n- Add brief context sentences before showing code.\n- Follow code blocks with concise explanations of key changes or benefits.\n- Use [DEMO: Action] markers for live coding demonstrations.\n- Structure complex code explanations with clear steps (Step 1, Step 2, etc.).\n\nEngagement and YouTube Optimization:\n17. Include a call to action (e.g., \"Like, subscribe, or comment with your experience!\") to boost engagement.\n18. Suggest 3-5 keywords for the video title and description to improve discoverability (e.g., \"Bun.js,\" \"JavaScript runtime,\" \"Node.js alternative\").\n19. Keep the script concise to fit the target timeframe, avoiding unnecessary tangents.\n\n[Attach research note]"}, {"title": "Create Focused Web Development Research Note", "category": "Research note", "body": "Process the following technical research material by removing specific unwanted sections while preserving all other detailed content. This is NOT a summarization - keep the full depth and detail of included content.\n\nREMOVE ONLY\n- Performance benchmarks, metrics, speed tests, and quantitative measurements\n- QA methodologies, testing frameworks, and test case details\n- Load testing results and stress testing data\n- Memory usage statistics and profiling data\n- Bundle size comparisons and optimization metrics\n- Detailed security audit results and vulnerability assessments\n- Complex deployment performance configurations\n- CI/CD pipeline performance metrics\n\nKEEP EVERYTHING ELSE IN FULL DETAIL:\n- All explanations of core concepts and problems solved\n- Complete feature descriptions with examples\n- All syntax examples and code snippets (expand if helpful)\n- Detailed use cases and implementation scenarios\n- Full comparison discussions with alternatives\n- Complete developer experience sections\n- All workflow and tooling information\n- Integration patterns and ecosystem details\n- Architecture explanations and design principles\n- Common challenges and their solutions\n- Best practices and recommendations\n\nUNIVERSAL OUTPUT FORMAT:\n- Use plain text formatting only\n- Section headers: ALL CAPS with line breaks before and after\n- Subsections: Title Case followed by colon\n- Bullet points: Use simple dashes (-)\n- Code examples: Indent with 4 spaces, no special formatting\n- Emphasis: Use *asterisks* for important terms\n- Keep consistent spacing between sections (2 line breaks)\n- No markdown, no rich text, no special characters\n\nGOAL:\nRemove only performance/testing fluff while keeping all conceptual depth and practical details needed for comprehensive YouTube script creation."}]}</script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- constants (modelled on the Notion Content Hub) ---------- */
+var KEY = "devkasun-content-hub-v1";
+var BRANDS = [
+  {id:"devkasun", name:"DevKasun", desc:"Official developer and personal content", emoji:"👨‍💻", color:"var(--c-devkasun)", hex:"#3b82f6", grad:"linear-gradient(135deg,#2563eb,#60a5fa)"},
+  {id:"studio", name:"DevKasun Studio", desc:"Digital agency", emoji:"🏢", color:"var(--c-studio)", hex:"#8b5cf6", grad:"linear-gradient(135deg,#7c3aed,#c084fc)"},
+  {id:"kasun", name:"Kasun Lakshitha", desc:"Real life content: travel and vlogs", emoji:"🌍", color:"var(--c-kasun)", hex:"#10b981", grad:"linear-gradient(135deg,#059669,#34d399)"},
+  {id:"ayko", name:"AYKO", desc:"Products for content creators", emoji:"🛍️", color:"var(--c-ayko)", hex:"#f59e0b", grad:"linear-gradient(135deg,#ea580c,#fbbf24)"}
+];
+var TOPICS = ["Hot","Deep talk","YT Short","Updates/News","Tutorial","Vlog","Product","Behind the scenes"];
+var PLATFORMS = ["YouTube","YouTube Shorts","TikTok","Instagram","Facebook","LinkedIn","Blog"];
+var FORMATS = ["Long video","Short or Reel","Post","Carousel","Story","Article"];
+var STATUSES = [
+  {id:"pending", name:"Pending", emoji:"🟡", hex:"#eab308"},
+  {id:"working", name:"Working on it", emoji:"🔵", hex:"#3b82f6"},
+  {id:"scheduled", name:"Scheduled", emoji:"⏳", hex:"#ec4899"},
+  {id:"published", name:"Published", emoji:"✅", hex:"#10b981"}
+];
+
+function brandById(id){ for(var i=0;i<BRANDS.length;i++){ if(BRANDS[i].id===id) return BRANDS[i]; } return null; }
+function statusById(id){ for(var i=0;i<STATUSES.length;i++){ if(STATUSES[i].id===id) return STATUSES[i]; } return STATUSES[0]; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function pad(n){ return (n<10?"0":"")+n; }
+function fmtDate(iso){ if(!iso) return ""; var p=iso.split("-"); var d=new Date(+p[0],+p[1]-1,+p[2]); return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year: (+p[0]!==new Date().getFullYear())?"numeric":undefined}); }
+function safeUrl(u){ return /^https?:\/\//i.test(u||"") ? u : ""; }
+
+/* ---------- state + storage (everything stays on this device) ---------- */
+var storageOK = true;
+function emptyState(){
+  var seed = {};
+  try { seed = JSON.parse(document.getElementById("seed").textContent || "{}"); } catch(e){ seed = {}; }
+  var brands = {};
+  BRANDS.forEach(function(b){ brands[b.id] = {style:"", prompts:[]}; });
+  if(seed.devkasunStyle) brands.devkasun.style = seed.devkasunStyle;
+  (seed.devkasunPrompts||[]).forEach(function(p){ brands.devkasun.prompts.push({id:uid(), title:p.title, category:p.category||"", body:p.body||""}); });
+  return {version:1, ideas:[], contents:[], brands:brands, settings:{theme:"auto"}, lastBackup:null, createdAt:new Date().toISOString()};
+}
+function load(){
+  var raw = null;
+  try { raw = localStorage.getItem(KEY); } catch(e){ storageOK = false; }
+  if(raw){ try { return normalize(JSON.parse(raw)); } catch(e){ console.error(e); } }
+  return emptyState();
+}
+function normalize(s){
+  var base = emptyState();
+  if(!s || typeof s!=="object") return base;
+  s.ideas = Array.isArray(s.ideas)? s.ideas : [];
+  s.contents = Array.isArray(s.contents)? s.contents : [];
+  s.brands = s.brands && typeof s.brands==="object" ? s.brands : base.brands;
+  BRANDS.forEach(function(b){ if(!s.brands[b.id]) s.brands[b.id] = {style:"",prompts:[]}; if(!Array.isArray(s.brands[b.id].prompts)) s.brands[b.id].prompts=[]; if(typeof s.brands[b.id].style!=="string") s.brands[b.id].style=""; });
+  s.ideas.concat(s.contents).forEach(function(o){ if(!Array.isArray(o.images)) o.images=[]; o.images=o.images.filter(function(x){return typeof x==="string";}); if(typeof o.cover!=="string") o.cover=""; });
+  s.settings = s.settings || {theme:"auto"};
+  s.version = 2;
+  return s;
+}
+var state = load();
+var saveTimer = null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }
+    catch(e){ storageOK = false; toast("Couldn't save in this browser. Use Backup > Export to keep your data."); }
+  }, 150);
+}
+window.addEventListener("beforeunload", function(){ try{ clearTimeout(saveTimer); localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} });
+if(navigator.storage && navigator.storage.persist){ try{ navigator.storage.persist(); }catch(e){} }
+
+/* ---------- images (kept on this device in IndexedDB) ---------- */
+var IMG = (function(){
+  var dbp=null, urls={}, mem={}, ok=true;
+  function open(){
+    if(dbp) return dbp;
+    dbp=new Promise(function(res,rej){
+      try{
+        var r=indexedDB.open("devkasun-content-hub-images",1);
+        r.onupgradeneeded=function(){ r.result.createObjectStore("images"); };
+        r.onsuccess=function(){ res(r.result); };
+        r.onerror=function(){ rej(r.error); };
+      }catch(e){ rej(e); }
+    }).catch(function(e){ ok=false; console.warn("IndexedDB unavailable",e); return null; });
+    return dbp;
+  }
+  function tx(mode,fn){ return open().then(function(db){ if(!db) return null; return new Promise(function(res,rej){ var t=db.transaction("images",mode); var st=t.objectStore("images"); var out=fn(st); t.oncomplete=function(){ res(out&&out.result!==undefined?out.result:null); }; t.onerror=function(){ rej(t.error); }; }); }); }
+  function put(id,blob){ mem[id]=blob; return tx("readwrite",function(st){ st.put(blob,id); }).catch(function(e){ ok=false; toast("Couldn't save the image in this browser."); }); }
+  function get(id){ if(mem[id]) return Promise.resolve(mem[id]); return tx("readonly",function(st){ return st.get(id); }).then(function(b){ if(b) mem[id]=b; return b||null; }).catch(function(){ return null; }); }
+  function del(id){ delete mem[id]; if(urls[id]){ URL.revokeObjectURL(urls[id]); delete urls[id]; } return tx("readwrite",function(st){ st.delete(id); }).catch(function(){}); }
+  function keys(){ return tx("readonly",function(st){ return st.getAllKeys(); }).then(function(k){ return k||[]; }).catch(function(){ return []; }); }
+  function clearAll(){ mem={}; Object.keys(urls).forEach(function(k){ URL.revokeObjectURL(urls[k]); }); urls={}; return tx("readwrite",function(st){ st.clear(); }).catch(function(){}); }
+  function url(id){ if(urls[id]) return Promise.resolve(urls[id]); return get(id).then(function(b){ if(!b) return null; urls[id]=URL.createObjectURL(b); return urls[id]; }); }
+  return {put:put,get:get,del:del,keys:keys,clearAll:clearAll,url:url,ok:function(){return ok;}, open:open};
+})();
+IMG.open();
+function resizeImage(file){
+  // shrink big images so the app stays fast; keeps PNG/GIF transparency by saving PNG when the source is PNG
+  return new Promise(function(res){
+    if(!/^image\//.test(file.type||"")){ res(null); return; }
+    if(/gif|svg/.test(file.type)){ res(file); return; }
+    var u=URL.createObjectURL(file); var im=new Image();
+    im.onload=function(){
+      var max=1600, w=im.naturalWidth, h0=im.naturalHeight, sc=Math.min(1, max/Math.max(w,h0));
+      if(sc===1 && file.size<900*1024){ URL.revokeObjectURL(u); res(file); return; }
+      var cv=document.createElement("canvas"); cv.width=Math.round(w*sc); cv.height=Math.round(h0*sc);
+      var cx=cv.getContext("2d"); if(!cx){ URL.revokeObjectURL(u); res(file); return; }
+      cx.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u);
+      var type=file.type==="image/png"?"image/png":"image/jpeg";
+      cv.toBlob(function(b){ res(b && b.size<file.size ? b : file); }, type, 0.86);
+    };
+    im.onerror=function(){ URL.revokeObjectURL(u); res(file); };
+    im.src=u;
+  });
+}
+function addImageFiles(files){
+  var list=Array.prototype.slice.call(files||[]).filter(function(f){ return /^image\//.test(f.type||""); });
+  return Promise.all(list.map(function(f){ return resizeImage(f).then(function(b){ if(!b) return null; var id="img_"+uid(); return IMG.put(id,b).then(function(){ return id; }); }); })).then(function(ids){ return ids.filter(Boolean); });
+}
+function imgNode(id, cls, extra){
+  var box=h("div",{class:cls||"thumb"}); var im=h("img",{alt:"",loading:"lazy",draggable:"false"}); add(box,im);
+  IMG.url(id).then(function(u){ if(u) im.src=u; else box.style.display="none"; });
+  if(extra) add(box,extra);
+  return box;
+}
+function coverOf(o){ if(!o || !o.images || !o.images.length) return null; return (o.cover && o.images.indexOf(o.cover)>=0)? o.cover : o.images[0]; }
+function contentThumb(c){ var own=coverOf(c); if(own) return {id:own, fromIdea:false}; var i=c.ideaId? findIdea(c.ideaId):null; var ic=coverOf(i); return ic? {id:ic, fromIdea:true} : null; }
+function referencedImages(){ var set={}; state.ideas.concat(state.contents).forEach(function(o){ (o.images||[]).forEach(function(id){ set[id]=true; }); }); return set; }
+function cleanupImages(){ var ref=referencedImages(); return IMG.keys().then(function(ks){ ks.forEach(function(k){ if(!ref[k]) IMG.del(k); }); }); }
+function lightbox(id){ var lb=h("div",{class:"lightbox",onclick:function(){ lb.remove(); }}); var im=h("img",{alt:""}); add(lb,im); IMG.url(id).then(function(u){ if(u) im.src=u; }); document.body.appendChild(lb); }
+function blobToDataURL(b){ return new Promise(function(res){ var r=new FileReader(); r.onload=function(){ res(r.result); }; r.onerror=function(){ res(null); }; r.readAsDataURL(b); }); }
+function dataURLToBlob(d){ var m=/^data:([^;,]+)?(;base64)?,(.*)$/.exec(d||""); if(!m || !/^image\//.test(m[1]||"")) return null; var bin=m[2]?atob(m[3]):decodeURIComponent(m[3]); var arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new Blob([arr],{type:m[1]}); }
+
+/* image picker used inside the idea and content forms */
+function imagePicker(obj, opts){
+  opts=opts||{};
+  var images=(obj.images||[]).slice(), cover=obj.cover||"";
+  var wrap=h("div",{style:"display:flex;flex-direction:column;gap:10px"});
+  var grid=h("div",{class:"imgs"});
+  var note=h("div",{class:"fromidea"});
+  var file=h("input",{type:"file",accept:"image/*",multiple:"multiple",style:"display:none",onchange:function(e){ addFiles(e.target.files); e.target.value=""; }});
+  var drop=h("div",{class:"drop",onclick:function(){ file.click(); }}, "🖼️ Add images: click, drop files here, or paste");
+  drop.addEventListener("dragover",function(e){ e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave",function(){ drop.classList.remove("over"); });
+  drop.addEventListener("drop",function(e){ e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); });
+  function addFiles(fs){ drop.textContent="Adding…"; addImageFiles(fs).then(function(ids){ ids.forEach(function(id){ images.push(id); }); if(!cover && images.length) cover=images[0]; drop.textContent="🖼️ Add images: click, drop files here, or paste"; paint(); }); }
+  function paint(){
+    clear(grid);
+    images.forEach(function(id){
+      var isCover = (cover||images[0])===id;
+      var tile=h("div",{class:"imgtile"+(isCover?" cover":""),onclick:function(){ lightbox(id); }});
+      var im=h("img",{alt:""}); IMG.url(id).then(function(u){ if(u) im.src=u; }); add(tile,im);
+      if(isCover && images.length>1) add(tile,h("span",{class:"coverlbl"},"Shown on card"));
+      add(tile,h("div",{class:"acts"},
+        (!isCover)? h("button",{type:"button",title:"Show this one on the card",onclick:function(e){ e.stopPropagation(); cover=id; paint(); }},"★ Use"):null,
+        h("button",{type:"button",title:"Remove image",onclick:function(e){ e.stopPropagation(); images=images.filter(function(x){return x!==id;}); if(cover===id) cover=images[0]||""; paint(); }},"✕")
+      ));
+      add(grid,tile);
+    });
+    grid.style.display=images.length?"":"none";
+    if(!images.length && opts.fallback){ var f=opts.fallback(); note.textContent = f? "No images of its own yet, so the card shows the image from its idea." : ""; }
+    else if(images.length && opts.fallback && opts.fallback()){ note.textContent="The card shows the starred image here instead of the idea's image."; }
+    else note.textContent="";
+  }
+  wrap.addEventListener("paste",function(e){ var fs=[]; var items=(e.clipboardData&&e.clipboardData.items)||[]; for(var i=0;i<items.length;i++){ if(items[i].kind==="file"){ var f=items[i].getAsFile(); if(f) fs.push(f); } } if(fs.length){ e.preventDefault(); addFiles(fs); } });
+  add(wrap, [grid, drop, file, note]);
+  paint();
+  wrap.getValue=function(){ return {images:images.slice(), cover:(cover && images.indexOf(cover)>=0)?cover:(images[0]||"")}; };
+  wrap.addFiles=addFiles; wrap.repaint=paint;
+  return wrap;
+}
+
+/* ---------- tiny DOM helper (user text always goes in as text) ---------- */
+function h(tag, attrs){
+  var el = document.createElement(tag);
+  if(attrs){ for(var k in attrs){ var v=attrs[k]; if(v==null||v===false) continue;
+    if(k==="class") el.className=v;
+    else if(k==="style") el.setAttribute("style",v);
+    else if(k.slice(0,2)==="on") el.addEventListener(k.slice(2),v);
+    else if(k==="text") el.textContent=v;
+    else if(k==="value") el.value=v;
+    else if(k==="checked"||k==="selected"||k==="disabled") el[k]=!!v;
+    else el.setAttribute(k,v);
+  } }
+  for(var i=2;i<arguments.length;i++) add(el, arguments[i]);
+  return el;
+}
+function add(el,c){ if(c==null||c===false) return; if(Array.isArray(c)){ c.forEach(function(x){add(el,x);}); return; } el.appendChild(typeof c==="object"? c : document.createTextNode(String(c))); }
+function clear(el){ while(el.firstChild) el.removeChild(el.firstChild); }
+
+function brandTag(id){ var b=brandById(id); if(!b) return null; return h("span",{class:"tag brand",style:"color:"+b.hex+";background:"+b.hex+"1a"}, h("span",{class:"dot",style:"background:"+b.hex}), b.name); }
+function statusTag(id){ var s=statusById(id); return h("span",{class:"tag",style:"color:"+s.hex+";background:"+s.hex+"1a"}, s.emoji+" "+s.name); }
+
+var toastTimer=null;
+function toast(msg){ var old=document.querySelector(".toast"); if(old) old.remove(); var t=h("div",{class:"toast",text:msg}); document.body.appendChild(t); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.remove();},2600); }
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  var t = state.settings.theme||"auto";
+  var dark = t==="dark" || (t==="auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark?"dark":"light");
+}
+if(window.matchMedia){ try{ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); }catch(e){} }
+
+/* ---------- UI state ---------- */
+var ui = {
+  ideaBrand:"all", ideaUsed:"all", ideaTopic:"all", ideaQ:"",
+  trackView:"board", trackBrand:"all", trackQ:"",
+  calMonth:null, brandTab:{}
+};
+
+/* ---------- routing ---------- */
+function route(){ var r=(location.hash||"#/dashboard").slice(2).split("/"); return {page:r[0]||"dashboard", arg:r[1]}; }
+window.addEventListener("hashchange", render);
+function go(hash){ if(location.hash===hash) render(); else location.hash=hash; }
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+  var side=document.getElementById("side"); clear(side);
+  var r=route();
+  function nav(hash, ico, label, count, active){
+    return h("a",{class:"nav"+(active?" active":""),href:hash,onclick:function(){ side.classList.remove("open"); }}, h("span",{class:"ico"},ico), label, count!=null? h("span",{class:"count"},String(count)):null);
+  }
+  add(side, h("div",{class:"logo"}, h("div",{class:"mark"},"▶"), h("div",null,"Content Hub", h("div",{class:"faint",style:"font-size:11.5px;font-weight:500"},"DevKasun"))));
+  add(side, nav("#/dashboard","🏠","Overview",null,r.page==="dashboard"));
+  add(side, nav("#/ideas","💡","Idea Basket",state.ideas.length,r.page==="ideas"));
+  add(side, nav("#/tracker","🎬","Content Tracker",state.contents.length,r.page==="tracker"));
+  add(side, h("div",{class:"navlabel"},"Brands"));
+  BRANDS.forEach(function(b){
+    var n = state.contents.filter(function(c){return c.brand===b.id;}).length + state.ideas.filter(function(i){return i.brand===b.id;}).length;
+    add(side, h("a",{class:"nav"+(r.page==="brand"&&r.arg===b.id?" active":""),href:"#/brand/"+b.id,onclick:function(){ side.classList.remove("open"); }}, h("span",{class:"dot",style:"background:"+b.hex+";margin:0 5px"}), b.name, h("span",{class:"count"},String(n))));
+  });
+  add(side, h("div",{class:"navlabel"},"App"));
+  add(side, nav("#/backup","💾","Backup & settings",null,r.page==="backup"));
+  var foot = h("div",{class:"side-foot"},
+    h("span",{class:"offline-pill"}, h("span",{class:"dot",style:"background:"+(storageOK?"#10b981":"#e11d48")}), storageOK? "Saved on this device" : "Not saving here"),
+    h("span",null, "Works offline. ", lastBackupText())
+  );
+  add(side, foot);
+}
+function lastBackupText(){ if(!state.lastBackup) return "No backup yet."; var d=new Date(state.lastBackup); return "Last backup "+d.toLocaleDateString()+"."; }
+
+/* ---------- pages ---------- */
+function render(){
+  applyTheme(); renderSide();
+  var main=document.getElementById("main"); clear(main);
+  var r=route();
+  if(r.page==="ideas") add(main, pageIdeas());
+  else if(r.page==="tracker") add(main, pageTracker());
+  else if(r.page==="brand" && brandById(r.arg)) add(main, pageBrand(brandById(r.arg)));
+  else if(r.page==="backup") add(main, pageBackup());
+  else add(main, pageDashboard());
+  window.scrollTo(0, window.__keepScroll||0); window.__keepScroll=0;
+}
+function rerender(){ window.__keepScroll = window.scrollY; render(); }
+
+function header(title, sub, actions){ return h("div",{class:"top"}, h("div",null, h("h1",null,title), sub? h("div",{class:"sub"},sub):null), h("div",{class:"row"},actions)); }
+
+/* Overview */
+function pageDashboard(){
+  var wrap=h("div");
+  var hr=new Date().getHours(); var greet= hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  add(wrap, header(greet+", Kasun", "Here's where your content stands across all four brands.", [
+    h("button",{class:"btn",onclick:function(){ openIdea(null,{}); }},"💡 New idea"),
+    h("button",{class:"btn primary",onclick:function(){ openContent(null,{}); }},"＋ New content")
+  ]));
+  var counts = STATUSES.map(function(s){ return state.contents.filter(function(c){return c.status===s.id;}).length; });
+  var unused = state.ideas.filter(function(i){return !i.used;}).length;
+  add(wrap, h("div",{class:"grid stats"},
+    statCard(unused,"Ideas waiting","#/ideas"),
+    statCard(counts[1],"Working on it","#/tracker"),
+    statCard(counts[2],"Scheduled","#/tracker"),
+    statCard(counts[3],"Published","#/tracker")
+  ));
+  // upcoming
+  var t=todayISO();
+  var upcoming = state.contents.filter(function(c){ return c.date && c.status!=="published" && c.date>=t; }).sort(function(a,b){return a.date<b.date?-1:1;}).slice(0,6);
+  var overdue = state.contents.filter(function(c){ return c.date && c.status!=="published" && c.date<t; }).sort(function(a,b){return a.date<b.date?-1:1;});
+  var cols = h("div",{class:"grid",style:"grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px"});
+  var up = h("div",{class:"card"}, h("div",{class:"pad",style:"padding-bottom:6px"}, h("h2",null,"Coming up")));
+  if(overdue.length){ overdue.forEach(function(c){ add(up, contentLine(c,true)); }); }
+  if(upcoming.length){ upcoming.forEach(function(c){ add(up, contentLine(c,false)); }); }
+  if(!overdue.length && !upcoming.length) add(up, h("div",{class:"pad muted"},"Nothing planned yet. Give a content item a publish date and it shows up here."));
+  add(cols, up);
+  var bc = h("div",{class:"card pad"}, h("h2",{style:"margin-bottom:12px"},"By brand"));
+  BRANDS.forEach(function(b){
+    var items=state.contents.filter(function(c){return c.brand===b.id;});
+    var ideas=state.ideas.filter(function(i){return i.brand===b.id && !i.used;}).length;
+    var bar=h("div",{class:"progress"});
+    STATUSES.forEach(function(s){ var n=items.filter(function(c){return c.status===s.id;}).length; if(n) add(bar,h("span",{style:"width:"+(n/items.length*100)+"%;background:"+s.hex,title:s.name+": "+n})); });
+    add(bc, h("a",{href:"#/brand/"+b.id,style:"display:block;text-decoration:none;color:inherit;margin-bottom:14px"},
+      h("div",{class:"row",style:"justify-content:space-between;margin-bottom:6px"}, h("span",{class:"row",style:"gap:8px"}, h("span",{class:"dot",style:"background:"+b.hex}), h("strong",null,b.name)), h("span",{class:"faint",style:"font-size:12px"}, items.length+" content · "+ideas+" ideas")),
+      items.length? bar : h("div",{class:"progress"})
+    ));
+  });
+  add(bc, h("div",{class:"legend"}, STATUSES.map(function(s){ return h("span",{class:"row",style:"gap:5px"}, h("span",{class:"dot",style:"background:"+s.hex}), s.name); })));
+  add(cols, bc);
+  add(wrap, cols);
+  // fresh ideas
+  var fresh = state.ideas.filter(function(i){return !i.used;}).sort(function(a,b){return (b.created||"")<(a.created||"")?-1:1;}).slice(0,6);
+  add(wrap, h("div",{class:"section-title"}, h("h2",null,"Fresh ideas"), h("a",{href:"#/ideas",class:"muted",style:"font-size:13px"},"See all")));
+  add(wrap, fresh.length? h("div",{class:"grid ideas"}, fresh.map(ideaCard)) : emptyBox("💡","Your idea basket is empty","Drop ideas here the moment you get them.", h("button",{class:"btn primary",onclick:function(){openIdea(null,{});}},"Add your first idea")));
+  if(!state.lastBackup && (state.ideas.length+state.contents.length)>=5){
+    add(wrap, h("div",{class:"card pad",style:"margin-top:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"}, h("span",null,"💾 Your data lives only in this browser. Export a backup now and then so nothing is lost."), h("button",{class:"btn",onclick:exportData},"Export backup")));
+  }
+  return wrap;
+}
+function statCard(n,l,href){ return h("a",{class:"card pad stat",href:href,style:"text-decoration:none;color:inherit"}, h("div",{class:"n"},String(n)), h("div",{class:"l"},l)); }
+function emptyBox(icon,title,sub,action){ return h("div",{class:"empty"}, h("div",{class:"big"},icon), h("div",{style:"font-weight:600;color:var(--text)"},title), h("div",{style:"margin:4px 0 12px"},sub), action||null); }
+function contentLine(c,late){
+  return h("div",{class:"list-line",onclick:function(){openContent(c.id);}},
+    h("span",{class:"dot",style:"background:"+(brandById(c.brand)||{hex:"#999"}).hex}),
+    (function(){ var th=contentThumb(c); return th? imgNode(th.id,"mini"):null; })(),
+    h("span",{class:"grow"},c.name||"Untitled"),
+    statusTag(c.status),
+    h("span",{class:"tag",style:late?"color:#e11d48;background:#e11d481a":""}, (late?"Late · ":"")+fmtDate(c.date))
+  );
+}
+
+/* Idea Basket */
+function ideaFilters(brandFixed){
+  var bar=h("div",{class:"toolbar"});
+  var q=h("input",{class:"input",placeholder:"Search ideas…",value:ui.ideaQ,style:"width:220px",oninput:function(e){ ui.ideaQ=e.target.value; var pos=e.target.selectionStart; rerender(); var n=document.querySelector("[data-focus=ideaq]"); if(n){ n.focus(); n.setSelectionRange(pos,pos);} }});
+  q.setAttribute("data-focus","ideaq");
+  add(bar,q);
+  if(!brandFixed){
+    var chips=h("div",{class:"chips"});
+    add(chips, h("button",{class:"chip"+(ui.ideaBrand==="all"?" on":""),onclick:function(){ui.ideaBrand="all";rerender();}},"All brands"));
+    BRANDS.forEach(function(b){ add(chips, h("button",{class:"chip"+(ui.ideaBrand===b.id?" on":""),onclick:function(){ui.ideaBrand=b.id;rerender();}}, h("span",{class:"dot",style:"background:"+b.hex}), b.name)); });
+    add(bar,chips);
+  }
+  var seg=h("div",{class:"seg"});
+  [["all","All"],["no","Not yet used"],["yes","Used"]].forEach(function(o){ add(seg,h("button",{class:ui.ideaUsed===o[0]?"on":"",onclick:function(){ui.ideaUsed=o[0];rerender();}},o[1])); });
+  add(bar,seg);
+  var sel=h("select",{class:"input",onchange:function(e){ui.ideaTopic=e.target.value;rerender();}}, h("option",{value:"all"},"All topic types"), TOPICS.map(function(t){return h("option",{value:t,selected:ui.ideaTopic===t},t);}));
+  add(bar,sel);
+  return bar;
+}
+function filteredIdeas(brand){
+  var q=ui.ideaQ.trim().toLowerCase();
+  return state.ideas.filter(function(i){
+    if(brand && i.brand!==brand) return false;
+    if(!brand && ui.ideaBrand!=="all" && i.brand!==ui.ideaBrand) return false;
+    if(ui.ideaUsed==="yes" && !i.used) return false;
+    if(ui.ideaUsed==="no" && i.used) return false;
+    if(ui.ideaTopic!=="all" && i.topic!==ui.ideaTopic) return false;
+    if(q && ((i.name||"")+" "+(i.notes||"")).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  }).sort(function(a,b){ return (b.created||"")<(a.created||"")?-1:1; });
+}
+function pageIdeas(){
+  var wrap=h("div");
+  add(wrap, header("Idea Basket","Catch every idea, tag the brand, and turn the good ones into content.",[
+    h("button",{class:"btn primary",onclick:function(){openIdea(null,{brand: ui.ideaBrand!=="all"?ui.ideaBrand:""});}},"＋ New idea")
+  ]));
+  add(wrap, ideaFilters(false));
+  var list=filteredIdeas(null);
+  add(wrap, list.length? h("div",{class:"grid ideas"}, list.map(ideaCard)) : emptyBox("🧺", state.ideas.length?"No ideas match these filters":"No ideas yet", state.ideas.length?"Try clearing a filter.":"Add an idea and pick its brand.", h("button",{class:"btn primary",onclick:function(){openIdea(null,{});}},"New idea")));
+  return wrap;
+}
+function ideaCard(i){
+  var linked = state.contents.filter(function(c){return c.ideaId===i.id;});
+  var cv=coverOf(i);
+  return h("div",{class:"card idea",onclick:function(){openIdea(i.id);}},
+    cv? imgNode(cv,"thumb", (i.images.length>1)? h("span",{class:"badge"},"🖼️ "+i.images.length):null) : null,
+    h("div",{class:"row",style:"gap:6px"}, brandTag(i.brand), i.topic? h("span",{class:"tag"},i.topic):null),
+    h("div",{class:"title"},i.name||"Untitled idea"),
+    i.notes? h("div",{class:"notes"},i.notes):null,
+    (i.platforms&&i.platforms.length)? h("div",{class:"chips"}, i.platforms.map(function(p){return h("span",{class:"tag"},p);})):null,
+    h("div",{class:"foot"},
+      h("button",{class:"used"+(i.used?" yes":""),title:"Is used for make content?",onclick:function(e){e.stopPropagation(); i.used=!i.used; save(); rerender();}}, i.used?"✅ Used":"❌ Not yet"),
+      linked.length? h("span",{class:"faint",style:"font-size:12px"}, "🎬 "+linked.length+" content") :
+        h("button",{class:"btn sm",onclick:function(e){e.stopPropagation(); ideaToContent(i);}},"Make content →")
+    )
+  );
+}
+function ideaToContent(i){
+  var c={id:uid(), name:i.name, brand:i.brand||"", platforms:(i.platforms||[]).slice(), format:"", status:"pending", date:"", link:"", ideaId:i.id, notes:i.notes||"", images:[], cover:"", created:new Date().toISOString()};
+  state.contents.push(c); i.used=true; save(); toast("Added to the Content Tracker"); openContent(c.id);
+}
+
+/* Content Tracker */
+function filteredContents(brand){
+  var q=ui.trackQ.trim().toLowerCase();
+  return state.contents.filter(function(c){
+    if(brand && c.brand!==brand) return false;
+    if(!brand && ui.trackBrand!=="all" && c.brand!==ui.trackBrand) return false;
+    if(q && ((c.name||"")+" "+(c.notes||"")).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+}
+function pageTracker(){
+  var wrap=h("div");
+  add(wrap, header("Content Tracker","Move each piece from Pending to Published.",[
+    h("button",{class:"btn primary",onclick:function(){openContent(null,{brand: ui.trackBrand!=="all"?ui.trackBrand:""});}},"＋ New content")
+  ]));
+  var bar=h("div",{class:"toolbar"});
+  var seg=h("div",{class:"seg"});
+  [["board","Board"],["calendar","Calendar"],["list","List"],["brands","By brand"]].forEach(function(o){ add(seg,h("button",{class:ui.trackView===o[0]?"on":"",onclick:function(){ui.trackView=o[0];rerender();}},o[1])); });
+  add(bar,seg);
+  var q=h("input",{class:"input",placeholder:"Search content…",value:ui.trackQ,style:"width:200px",oninput:function(e){ ui.trackQ=e.target.value; var pos=e.target.selectionStart; rerender(); var n=document.querySelector("[data-focus=trackq]"); if(n){n.focus(); n.setSelectionRange(pos,pos);} }});
+  q.setAttribute("data-focus","trackq"); add(bar,q);
+  if(ui.trackView!=="brands"){
+    var chips=h("div",{class:"chips"});
+    add(chips, h("button",{class:"chip"+(ui.trackBrand==="all"?" on":""),onclick:function(){ui.trackBrand="all";rerender();}},"All brands"));
+    BRANDS.forEach(function(b){ add(chips, h("button",{class:"chip"+(ui.trackBrand===b.id?" on":""),onclick:function(){ui.trackBrand=b.id;rerender();}}, h("span",{class:"dot",style:"background:"+b.hex}), b.name)); });
+    add(bar,chips);
+  }
+  add(wrap,bar);
+  var list=filteredContents(null);
+  if(ui.trackView==="board") add(wrap, boardView(list, null));
+  else if(ui.trackView==="calendar") add(wrap, calendarView(list, null));
+  else if(ui.trackView==="list") add(wrap, listView(list));
+  else add(wrap, brandBoard());
+  return wrap;
+}
+function itemCard(c, showBrand){
+  var th=contentThumb(c);
+  var el=h("div",{class:"item",draggable:"true",onclick:function(){openContent(c.id);}},
+    th? imgNode(th.id,"thumb"):null,
+    showBrand!==false? h("div",{class:"meta"}, brandTag(c.brand)) : null,
+    h("div",{class:"title"},c.name||"Untitled"),
+    h("div",{class:"meta"},
+      c.format? h("span",{class:"tag"},c.format):null,
+      (c.platforms||[]).slice(0,3).map(function(p){return h("span",{class:"tag"},p);}),
+      c.date? h("span",{class:"tag",style:(c.status!=="published"&&c.date<todayISO())?"color:#e11d48;background:#e11d481a":""},"📅 "+fmtDate(c.date)):null,
+      safeUrl(c.link)? h("a",{class:"tag",href:safeUrl(c.link),target:"_blank",rel:"noopener noreferrer",onclick:function(e){e.stopPropagation();}},"🔗 Link"):null
+    )
+  );
+  el.addEventListener("dragstart",function(e){ el.classList.add("dragging"); e.dataTransfer.setData("text/plain",c.id); e.dataTransfer.effectAllowed="move"; });
+  el.addEventListener("dragend",function(){ el.classList.remove("dragging"); });
+  return el;
+}
+function boardView(list, brandFixed){
+  var board=h("div",{class:"board"});
+  STATUSES.forEach(function(s){
+    var items=list.filter(function(c){return c.status===s.id;}).sort(function(a,b){ return (a.date||"9999")<(b.date||"9999")?-1:1; });
+    var col=h("div",{class:"col"},
+      h("div",{class:"colhead"}, h("span",{class:"dot",style:"background:"+s.hex}), s.name, h("span",{class:"count"},String(items.length))),
+      items.map(function(c){return itemCard(c, !brandFixed);}),
+      h("button",{class:"addcol",onclick:function(){ openContent(null,{status:s.id, brand: brandFixed || (ui.trackBrand!=="all"?ui.trackBrand:"")}); }},"＋ Add")
+    );
+    col.addEventListener("dragover",function(e){ e.preventDefault(); col.classList.add("over"); });
+    col.addEventListener("dragleave",function(){ col.classList.remove("over"); });
+    col.addEventListener("drop",function(e){ e.preventDefault(); col.classList.remove("over"); var id=e.dataTransfer.getData("text/plain"); var c=findContent(id); if(c && c.status!==s.id){ c.status=s.id; save(); rerender(); } });
+    add(board,col);
+  });
+  return h("div",null, board, h("div",{class:"hint",style:"margin-top:8px"},"Drag cards between columns to change their status."));
+}
+function brandBoard(){
+  var board=h("div",{class:"board"});
+  var q=ui.trackQ.trim().toLowerCase();
+  BRANDS.forEach(function(b){
+    var items=state.contents.filter(function(c){return c.brand===b.id && (!q || (c.name||"").toLowerCase().indexOf(q)>=0);});
+    add(board, h("div",{class:"col"},
+      h("div",{class:"colhead"}, h("span",{class:"dot",style:"background:"+b.hex}), b.name, h("span",{class:"count"},String(items.length))),
+      items.map(function(c){ var el=itemCard(c,false); el.removeAttribute("draggable"); el.insertBefore(h("div",{class:"meta"},statusTag(c.status)), el.firstChild); return el; }),
+      h("button",{class:"addcol",onclick:function(){openContent(null,{brand:b.id});}},"＋ Add")
+    ));
+  });
+  return board;
+}
+function calendarView(list, brandFixed){
+  if(!ui.calMonth){ var d=new Date(); ui.calMonth={y:d.getFullYear(),m:d.getMonth()}; }
+  var y=ui.calMonth.y, m=ui.calMonth.m;
+  var first=new Date(y,m,1); var startDow=(first.getDay()+6)%7; // Monday first
+  var start=new Date(y,m,1-startDow);
+  var wrap=h("div");
+  add(wrap, h("div",{class:"row",style:"justify-content:space-between;margin-bottom:10px"},
+    h("h2",null, first.toLocaleDateString(undefined,{month:"long",year:"numeric"})),
+    h("div",{class:"row",style:"gap:6px"},
+      h("button",{class:"btn sm",onclick:function(){ var d=new Date(y,m-1,1); ui.calMonth={y:d.getFullYear(),m:d.getMonth()}; rerender(); }},"‹"),
+      h("button",{class:"btn sm",onclick:function(){ var d=new Date(); ui.calMonth={y:d.getFullYear(),m:d.getMonth()}; rerender(); }},"Today"),
+      h("button",{class:"btn sm",onclick:function(){ var d=new Date(y,m+1,1); ui.calMonth={y:d.getFullYear(),m:d.getMonth()}; rerender(); }},"›")
+    )));
+  var cal=h("div",{class:"cal"});
+  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d){ add(cal,h("div",{class:"dow"},d)); });
+  var t=todayISO();
+  for(var i=0;i<42;i++){
+    (function(i){
+      var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+      var iso=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+      var items=list.filter(function(c){return c.date===iso;});
+      var cell=h("div",{class:"day"+(d.getMonth()!==m?" out":"")+(iso===t?" today":""),onclick:function(){ openContent(null,{date:iso, brand: brandFixed || (ui.trackBrand!=="all"?ui.trackBrand:"")}); }},
+        h("span",{class:"num"},String(d.getDate())),
+        items.map(function(c){ var b=brandById(c.brand); return h("div",{class:"calitem"+(c.status==="published"?" done":""),style:"border-left-color:"+(b?b.hex:"var(--accent)"),title:c.name,onclick:function(e){e.stopPropagation();openContent(c.id);}}, statusById(c.status).emoji+" "+(c.name||"Untitled")); })
+      );
+      cell.addEventListener("dragover",function(e){e.preventDefault();});
+      cell.addEventListener("drop",function(e){ e.preventDefault(); var c=findContent(e.dataTransfer.getData("text/plain")); if(c){ c.date=iso; save(); rerender(); } });
+      add(cal,cell);
+    })(i);
+  }
+  add(wrap,cal);
+  var undated=list.filter(function(c){return !c.date && c.status!=="published";});
+  if(undated.length){
+    add(wrap, h("div",{class:"section-title"}, h("h3",null,"No date yet ("+undated.length+")"), h("span",{class:"hint"},"Drag one onto a day to plan it")));
+    var row=h("div",{class:"grid",style:"grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"});
+    undated.forEach(function(c){ add(row,itemCard(c,!brandFixed)); });
+    add(wrap,row);
+  }
+  return wrap;
+}
+function listView(list){
+  if(!list.length) return emptyBox("🎬","No content here yet","Add a content item, or turn an idea into one.", h("button",{class:"btn primary",onclick:function(){openContent(null,{});}},"New content"));
+  var sorted=list.slice().sort(function(a,b){ return (a.date||"9999")<(b.date||"9999")?-1:1; });
+  return h("div",{class:"card",style:"overflow-x:auto"}, h("table",null,
+    h("thead",null,h("tr",null,["","Name","Brand","Status","Format","Platform","Publish date"].map(function(t){return h("th",null,t);}))),
+    h("tbody",null, sorted.map(function(c){ return h("tr",{onclick:function(){openContent(c.id);}},
+      h("td",{style:"width:70px"}, (function(){ var th=contentThumb(c); return th? imgNode(th.id,"mini") : h("div",{class:"mini"}); })()),
+      h("td",{style:"font-weight:600"},c.name||"Untitled"), h("td",null,brandTag(c.brand)), h("td",null,statusTag(c.status)),
+      h("td",{class:"muted"},c.format||"—"), h("td",{class:"muted"},(c.platforms||[]).join(", ")||"—"), h("td",{class:"muted"},c.date?fmtDate(c.date):"—")); }))
+  ));
+}
+function findContent(id){ for(var i=0;i<state.contents.length;i++) if(state.contents[i].id===id) return state.contents[i]; return null; }
+function findIdea(id){ for(var i=0;i<state.ideas.length;i++) if(state.ideas[i].id===id) return state.ideas[i]; return null; }
+
+/* Brand page */
+function pageBrand(b){
+  var wrap=h("div");
+  var tab=ui.brandTab[b.id]||"content";
+  var bs=state.brands[b.id];
+  var ideas=state.ideas.filter(function(i){return i.brand===b.id;});
+  var items=state.contents.filter(function(c){return c.brand===b.id;});
+  add(wrap, h("div",{class:"brandhead",style:"background:"+b.grad},
+    h("div",{class:"emo"},b.emoji),
+    h("div",{style:"flex:1;min-width:0"}, h("h1",null,b.name), h("div",{class:"sub"},b.desc)),
+    h("div",{class:"row",style:"gap:6px"},
+      h("button",{class:"btn sm",style:"background:rgba(255,255,255,.18);border-color:transparent;color:#fff",onclick:function(){openIdea(null,{brand:b.id});}},"💡 Idea"),
+      h("button",{class:"btn sm",style:"background:#fff;border-color:#fff;color:#111",onclick:function(){openContent(null,{brand:b.id});}},"＋ Content"))
+  ));
+  var tabs=h("div",{class:"tabs"});
+  [["content","🎬 Content ("+items.length+")"],["calendar","📅 Calendar"],["ideas","💡 Ideas ("+ideas.length+")"],["style","✍️ Writing style"],["prompts","🤖 Prompts ("+bs.prompts.length+")"]].forEach(function(t){
+    add(tabs,h("button",{class:tab===t[0]?"on":"",onclick:function(){ui.brandTab[b.id]=t[0];rerender();}},t[1]));
+  });
+  add(wrap,tabs);
+  if(tab==="content") add(wrap, boardView(items, b.id));
+  else if(tab==="calendar") add(wrap, calendarView(items, b.id));
+  else if(tab==="ideas"){
+    add(wrap, ideaFilters(true));
+    var list=filteredIdeas(b.id);
+    add(wrap, list.length? h("div",{class:"grid ideas"}, list.map(ideaCard)) : emptyBox("💡","No ideas for "+b.name+" yet","", h("button",{class:"btn primary",onclick:function(){openIdea(null,{brand:b.id});}},"Add an idea")));
+  }
+  else if(tab==="style") add(wrap, styleEditor(b,bs));
+  else add(wrap, promptsList(b,bs));
+  return wrap;
+}
+function styleEditor(b,bs){
+  var status=h("span",{class:"hint"},"Saves as you type");
+  var ta=h("textarea",{class:"input",style:"min-height:420px;font-size:14px;line-height:1.6",placeholder:"How do you write and tell stories for "+b.name+"? Tone, structure, hooks, words you use and avoid, visual style…",value:bs.style,
+    oninput:function(e){ bs.style=e.target.value; save(); status.textContent="Saved"; }});
+  return h("div",{class:"card pad"},
+    h("div",{class:"row",style:"justify-content:space-between;margin-bottom:10px"}, h("h2",null,"Writing and storytelling style"), h("div",{class:"row"}, status, h("button",{class:"btn sm",onclick:function(){ copyText(bs.style); }},"Copy"))),
+    ta);
+}
+function promptsList(b,bs){
+  var wrap=h("div");
+  var q=ui["pq_"+b.id]||"";
+  add(wrap, h("div",{class:"toolbar"},
+    (function(){ var i=h("input",{class:"input",placeholder:"Search prompts…",value:q,style:"width:220px",oninput:function(e){ ui["pq_"+b.id]=e.target.value; var pos=e.target.selectionStart; rerender(); var n=document.querySelector("[data-focus=pq]"); if(n){n.focus();n.setSelectionRange(pos,pos);} }}); i.setAttribute("data-focus","pq"); return i; })(),
+    h("button",{class:"btn primary",onclick:function(){openPrompt(b,null);}},"＋ New prompt")
+  ));
+  var ql=q.trim().toLowerCase();
+  var list=bs.prompts.filter(function(p){ return !ql || ((p.title||"")+" "+(p.category||"")+" "+(p.body||"")).toLowerCase().indexOf(ql)>=0; });
+  if(!list.length){ add(wrap, emptyBox("🤖", bs.prompts.length?"No prompts match":"No prompts yet","Save the prompts you reuse for "+b.name+" so they're one click away.", h("button",{class:"btn primary",onclick:function(){openPrompt(b,null);}},"Add a prompt"))); return wrap; }
+  var grid=h("div",{class:"grid",style:"grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"});
+  list.forEach(function(p){
+    var card=h("div",{class:"card prompt"},
+      h("div",{class:"row",style:"justify-content:space-between"}, h("h3",null,p.title||"Untitled prompt"), p.category? h("span",{class:"tag"},p.category):null),
+      p.body? h("pre",null,p.body) : h("div",{class:"faint"},"Empty prompt"),
+      h("div",{class:"row",style:"gap:6px;margin-top:auto"},
+        h("button",{class:"btn sm primary",onclick:function(){copyText(p.body);}},"Copy"),
+        h("button",{class:"btn sm",onclick:function(){openPrompt(b,p);}},"Edit"),
+        p.body && p.body.length>300? h("button",{class:"btn sm ghost",onclick:function(e){ card.classList.toggle("open"); e.target.textContent=card.classList.contains("open")?"Show less":"Show all"; }},"Show all"):null
+      )
+    );
+    add(grid,card);
+  });
+  add(wrap,grid);
+  return wrap;
+}
+function copyText(t){
+  t=t||"";
+  function fallback(){ var ta=h("textarea",{value:t,style:"position:fixed;opacity:0"}); document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); toast("Copied");}catch(e){toast("Couldn't copy");} ta.remove(); }
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){toast("Copied");},fallback); } else fallback();
+}
+
+/* Backup & settings */
+function pageBackup(){
+  var wrap=h("div");
+  add(wrap, header("Backup & settings","Your data is stored only in this browser on this device. Nothing is sent anywhere.",[]));
+  var file=h("input",{type:"file",accept:"application/json,.json",style:"display:none",onchange:function(e){ var f=e.target.files[0]; if(f) importData(f); e.target.value=""; }});
+  var size=0; try{ size=(localStorage.getItem(KEY)||"").length; }catch(e){}
+  add(wrap, h("div",{class:"grid",style:"grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"},
+    h("div",{class:"card pad"}, h("h2",null,"💾 Backup"),
+      h("p",{class:"muted"},"Export a file with all your ideas, content, images, writing styles and prompts. Keep it in iCloud, Google Drive or a USB stick. You can import it on another computer or browser."),
+      h("p",{class:"hint"}, lastBackupText()+" Stored data: "+Math.round(size/1024)+" KB, plus "+Object.keys(referencedImages()).length+" images."),
+      h("div",{class:"row"}, h("button",{class:"btn primary",onclick:exportData},"Export backup"), h("button",{class:"btn",onclick:function(){file.click();}},"Import backup"), file)
+    ),
+    h("div",{class:"card pad"}, h("h2",null,"🎨 Appearance"),
+      h("p",{class:"muted"},"Choose light, dark, or follow your computer."),
+      (function(){ var seg=h("div",{class:"seg"}); [["auto","System"],["light","Light"],["dark","Dark"]].forEach(function(o){ add(seg,h("button",{class:(state.settings.theme||"auto")===o[0]?"on":"",onclick:function(){state.settings.theme=o[0];save();rerender();}},o[1])); }); return seg; })()
+    ),
+    h("div",{class:"card pad"}, h("h2",null,"📴 Working offline"),
+      h("p",{class:"muted"},"This app is one file with nothing to download. Open it from the same place each time (for example your Documents folder) and it works with no internet."),
+      h("p",{class:"hint"},"Clearing your browser's site data for local files would erase it, so export a backup now and then."),
+      IMG.ok()? null : h("p",{class:"hint",style:"color:var(--danger)"},"This browser isn't letting the app store images. Try Chrome or Safari.")
+    ),
+    h("div",{class:"card pad"}, h("h2",{style:"color:var(--danger)"},"Start over"),
+      h("p",{class:"muted"},"Delete every idea and content item and reset the brand pages. Export a backup first if you might want it back."),
+      h("button",{class:"btn danger",onclick:function(){ if(confirm("Delete everything in this Content Hub? This can't be undone unless you have a backup.")){ state=emptyState(); save(); IMG.clearAll(); toast("Everything was reset"); go("#/dashboard"); } }},"Erase all data")
+    )
+  ));
+  return wrap;
+}
+function exportData(){
+  toast("Preparing backup…");
+  var ids=Object.keys(referencedImages());
+  Promise.all(ids.map(function(id){ return IMG.get(id).then(function(b){ return b? blobToDataURL(b).then(function(d){ return [id,d]; }) : null; }); })).then(function(pairs){
+    var images={}; pairs.forEach(function(p){ if(p && p[1]) images[p[0]]=p[1]; });
+    state.lastBackup=new Date().toISOString(); save();
+    var out=JSON.parse(JSON.stringify(state)); out.images=images;
+    finishExport(out, ids.length);
+  });
+}
+function finishExport(out, n){
+  var blob=new Blob([JSON.stringify(out)],{type:"application/json"});
+  var a=h("a",{href:URL.createObjectURL(blob),download:"content-hub-backup-"+todayISO()+".json"});
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  toast("Backup downloaded"+(n?" with "+n+" image"+(n===1?"":"s"):"")); rerender();
+}
+function importData(f){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d || !Array.isArray(d.ideas) || !Array.isArray(d.contents)) throw new Error("bad");
+      if(!confirm("Replace what's in the app now with this backup ("+d.ideas.length+" ideas, "+d.contents.length+" content items)?")) return;
+      var imgs=(d.images && typeof d.images==="object")? d.images : {}; delete d.images;
+      IMG.clearAll().then(function(){
+        return Promise.all(Object.keys(imgs).map(function(id){ var b=dataURLToBlob(imgs[id]); return b? IMG.put(String(id),b) : null; }));
+      }).then(function(){ state=normalize(d); save(); toast("Backup imported"); go("#/dashboard"); });
+    }catch(e){ toast("That file isn't a Content Hub backup."); }
+  };
+  r.readAsText(f);
+}
+
+/* ---------- modals ---------- */
+function modal(title, bodyEls, footerEls, wide){
+  var ov=h("div",{class:"overlay",onmousedown:function(e){ if(e.target===ov) close(); }});
+  var m=h("div",{class:"modal"+(wide?" wide":""),role:"dialog","aria-modal":"true"},
+    h("header",null, h("h2",null,title), h("button",{class:"btn ghost sm","aria-label":"Close",onclick:function(){close();}},"✕")),
+    h("div",{class:"body"},bodyEls),
+    h("footer",null,footerEls)
+  );
+  add(ov,m); document.body.appendChild(ov);
+  function key(e){ if(e.key==="Escape") close(); if((e.metaKey||e.ctrlKey) && e.key==="Enter"){ var p=m.querySelector("footer .primary"); if(p) p.click(); } }
+  document.addEventListener("keydown",key);
+  function close(){ document.removeEventListener("keydown",key); ov.remove(); }
+  setTimeout(function(){ var f=m.querySelector("input,textarea,select"); if(f) f.focus(); },20);
+  return close;
+}
+function field(label, el){ return h("div",{class:"field"}, h("label",null,label), el); }
+function selectEl(opts, val, placeholder){ return fixSel(h("select",{class:"input"}, placeholder!=null? h("option",{value:""},placeholder):null, opts.map(function(o){ var v=typeof o==="string"?o:o.v, l=typeof o==="string"?o:o.l; return h("option",{value:v,selected:val===v},l); })), val); }
+function fixSel(sel,val){ sel.value = val==null?"":val; return sel; }
+function multiChips(opts, selected){
+  var sel=(selected||[]).slice(); var box=h("div",{class:"chips"});
+  opts.forEach(function(o){ var c=h("button",{type:"button",class:"chip"+(sel.indexOf(o)>=0?" on":"")},o); c.addEventListener("click",function(){ var i=sel.indexOf(o); if(i>=0) sel.splice(i,1); else sel.push(o); c.classList.toggle("on"); }); add(box,c); });
+  box.getValue=function(){ return opts.filter(function(o){return sel.indexOf(o)>=0;}); };
+  return box;
+}
+function brandSelect(val){ return selectEl(BRANDS.map(function(b){return {v:b.id,l:b.name};}), val, "Choose a brand"); }
+
+function openIdea(id, preset){
+  var i = id? findIdea(id) : null; var isNew=!i;
+  var d = i || {name:"", brand:"", topic:"", platforms:[], notes:"", used:false, images:[], cover:""};
+  preset=preset||{};
+  var name=h("input",{class:"input",placeholder:"What's the idea?",value:d.name});
+  var brand=brandSelect(isNew? (preset.brand||"") : d.brand);
+  var topic=selectEl(TOPICS, d.topic, "Topic type");
+  var plats=multiChips(PLATFORMS, d.platforms);
+  var notes=h("textarea",{class:"input",placeholder:"Notes, hooks, links, anything…",value:d.notes});
+  var used=h("select",{class:"input"}, h("option",{value:"no",selected:!d.used},"❌ Not yet"), h("option",{value:"yes",selected:!!d.used},"✅ Yes"));
+  var pics=imagePicker(d);
+  var linked = i? state.contents.filter(function(c){return c.ideaId===i.id;}) : [];
+  var close;
+  function collect(){ var pv=pics.getValue(); return {name:name.value.trim(), brand:brand.value, topic:topic.value, platforms:plats.getValue(), notes:notes.value, used:used.value==="yes", images:pv.images, cover:pv.cover}; }
+  function doSave(){
+    var v=collect(); if(!v.name){ name.focus(); toast("Give the idea a name"); return null; }
+    if(isNew){ i={id:uid(), created:new Date().toISOString()}; state.ideas.push(i); isNew=false; }
+    Object.keys(v).forEach(function(k){ i[k]=v[k]; }); save(); cleanupImages(); return i;
+  }
+  close = modal(isNew?"New idea":"Edit idea", [
+    field("Name",name),
+    h("div",{class:"two"}, field("Brand",brand), field("Topic type",topic)),
+    field("Platform",plats),
+    field("Thumbnails",pics),
+    field("Notes",notes),
+    field("Is used for make content?",used),
+    linked.length? field("Content made from this idea", h("div",{class:"card"}, linked.map(function(c){ return h("div",{class:"list-line",onclick:function(){close(); openContent(c.id);}}, h("span",{class:"grow"},c.name||"Untitled"), statusTag(c.status)); }))) : null
+  ], [
+    h("div",{class:"left"}, !isNew? h("button",{class:"btn danger",onclick:function(){ if(confirm("Delete this idea?")){ state.ideas=state.ideas.filter(function(x){return x!==i;}); state.contents.forEach(function(c){ if(c.ideaId===i.id) c.ideaId=""; }); save(); cleanupImages(); close(); rerender(); } }},"Delete"):null),
+    h("button",{class:"btn",onclick:function(){ var r=doSave(); if(r){ close(); ideaToContent(r); } }},"Make content →"),
+    h("button",{class:"btn primary",onclick:function(){ if(doSave()){ close(); rerender(); } }}, "Save")
+  ]);
+}
+
+function openContent(id, preset){
+  var c = id? findContent(id) : null; var isNew=!c;
+  preset=preset||{};
+  var d = c || {name:"", brand:preset.brand||"", platforms:[], format:"", status:preset.status||"pending", date:preset.date||"", link:"", ideaId:"", notes:"", images:[], cover:""};
+  var name=h("input",{class:"input",placeholder:"Title of the video or post",value:d.name});
+  var brand=brandSelect(d.brand);
+  var status=selectEl(STATUSES.map(function(s){return {v:s.id,l:s.emoji+" "+s.name};}), d.status, null);
+  var format=selectEl(FORMATS, d.format, "Format");
+  var plats=multiChips(PLATFORMS, d.platforms);
+  var date=h("input",{class:"input",type:"date",value:d.date||""});
+  var link=h("input",{class:"input",type:"url",placeholder:"https://…",value:d.link||""});
+  var ideaOpts=state.ideas.slice().sort(function(a,b){return (a.name||"")<(b.name||"")?-1:1;}).map(function(i){ var b=brandById(i.brand); return {v:i.id,l:(i.name||"Untitled")+(b?"  ·  "+b.name:"")}; });
+  var idea=selectEl(ideaOpts, d.ideaId||"", "No linked idea");
+  var notes=h("textarea",{class:"input",placeholder:"Script notes, hook, thumbnail idea, checklist…",value:d.notes||"",style:"min-height:140px"});
+  var ideaPreview=h("div");
+  function paintIdeaPreview(){ clear(ideaPreview); var i=idea.value? findIdea(idea.value):null; var cv=coverOf(i); if(cv) add(ideaPreview, h("div",{class:"row",style:"gap:8px"}, imgNode(cv,"mini"), h("span",{class:"fromidea"},"Thumbnail from the idea"))); }
+  idea.addEventListener("change",function(){ paintIdeaPreview(); pics.repaint && pics.repaint(); });
+  var pics=imagePicker(d,{fallback:function(){ var i=idea.value? findIdea(idea.value):null; return coverOf(i); }});
+  paintIdeaPreview();
+  var close = modal(isNew?"New content":"Edit content", [
+    field("Name",name),
+    h("div",{class:"two"}, field("Brand",brand), field("Status",status)),
+    h("div",{class:"two"}, field("Format",format), field("Planning to publish",date)),
+    field("Platform",plats),
+    field("Idea",h("div",{style:"display:flex;flex-direction:column;gap:8px"}, idea, ideaPreview)),
+    field("Thumbnails",pics),
+    field("Published link",link),
+    field("Notes",notes)
+  ], [
+    h("div",{class:"left"},
+      !isNew? h("button",{class:"btn danger",onclick:function(){ if(confirm("Delete this content item?")){ state.contents=state.contents.filter(function(x){return x!==c;}); save(); cleanupImages(); close(); rerender(); } }},"Delete"):null,
+      (!isNew && safeUrl(c.link))? h("a",{class:"btn",href:safeUrl(c.link),target:"_blank",rel:"noopener noreferrer"},"Open link ↗"):null
+    ),
+    h("button",{class:"btn",onclick:function(){close();}},"Cancel"),
+    h("button",{class:"btn primary",onclick:function(){
+      var pv=pics.getValue();
+      var v={name:name.value.trim(), brand:brand.value, status:status.value, format:format.value, platforms:plats.getValue(), date:date.value, link:link.value.trim(), ideaId:idea.value, notes:notes.value, images:pv.images, cover:pv.cover};
+      if(!v.name){ name.focus(); toast("Give it a name"); return; }
+      if(isNew){ c={id:uid(), created:new Date().toISOString()}; state.contents.push(c); }
+      Object.keys(v).forEach(function(k){ c[k]=v[k]; });
+      if(v.ideaId){ var i=findIdea(v.ideaId); if(i) i.used=true; }
+      save(); cleanupImages(); close(); rerender();
+    }},"Save")
+  ]);
+}
+
+function openPrompt(b, p){
+  var bs=state.brands[b.id]; var isNew=!p;
+  var title=h("input",{class:"input",placeholder:"Prompt name",value:p?p.title:""});
+  var cat=h("input",{class:"input",placeholder:"Category (Research, Script…)",value:p?p.category:""});
+  var body=h("textarea",{class:"input",style:"min-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px",placeholder:"Write the prompt. Use [brackets] for the parts you fill in.",value:p?p.body:""});
+  var close=modal(isNew?"New prompt · "+b.name:"Edit prompt · "+b.name,[ h("div",{class:"two"}, field("Name",title), field("Category",cat)), field("Prompt",body) ],[
+    h("div",{class:"left"}, !isNew? h("button",{class:"btn danger",onclick:function(){ if(confirm("Delete this prompt?")){ bs.prompts=bs.prompts.filter(function(x){return x!==p;}); save(); close(); rerender(); } }},"Delete"):null, h("button",{class:"btn",onclick:function(){copyText(body.value);}},"Copy")),
+    h("button",{class:"btn",onclick:function(){close();}},"Cancel"),
+    h("button",{class:"btn primary",onclick:function(){
+      if(!title.value.trim()){ title.focus(); toast("Give the prompt a name"); return; }
+      if(isNew){ p={id:uid()}; bs.prompts.push(p); }
+      p.title=title.value.trim(); p.category=cat.value.trim(); p.body=body.value; save(); close(); rerender();
+    }},"Save")
+  ], true);
+}
+
+/* ---------- boot ---------- */
+document.getElementById("menuBtn").addEventListener("click",function(){ document.getElementById("side").classList.toggle("open"); });
+document.addEventListener("keydown",function(e){
+  if(document.querySelector(".overlay")) return;
+  var tag=(e.target.tagName||"").toLowerCase(); if(tag==="input"||tag==="textarea"||tag==="select") return;
+  if(e.key==="i"){ e.preventDefault(); openIdea(null,{}); }
+  if(e.key==="c"){ e.preventDefault(); openContent(null,{}); }
+});
+try{ if(!localStorage.getItem(KEY)) save(); }catch(e){ storageOK=false; }
+render();
+setTimeout(cleanupImages, 1500);
+window.__hub = {state:function(){return state;}};
+})();
+</script>
+</body>
+</html>

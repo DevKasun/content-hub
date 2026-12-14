@@ -1,0 +1,36 @@
+name: ContentHub
+options:
+  bundleIdPrefix: com.devkasun
+  deploymentTarget:
+    macOS: "14.0"
+
+targets:
+  ContentHub:
+    type: application
+    platform: macOS
+    sources:
+      - path: ContentHub
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.devkasun.contenthub
+        PRODUCT_NAME: Content Hub
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        ENABLE_PREVIEWS: YES
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: ContentHub/Info.plist
+      properties:
+        CFBundleDisplayName: Content Hub
+        CFBundleShortVersionString: "1.0"
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "DevKasun"
+        NSPrincipalClass: NSApplication
+    entitlements:
+      path: ContentHub/ContentHub.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
