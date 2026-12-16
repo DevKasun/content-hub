@@ -13,9 +13,9 @@ A native macOS 27 app, built with Liquid Glass, for planning content ideas, trac
 - **Backup** — export/import a single JSON file whenever you want a copy.
 - **Light or dark** — follows your Mac's appearance, or pick Light or Dark in **Backup & settings**.
 
-![Overview in dark mode](docs/screenshots/dashboard.png)
+![Overview in dark mode](docs/screenshots/overview.png)
 
-![Content Tracker in light mode](docs/screenshots/tracker.png)
+![Content Tracker in light mode](docs/screenshots/content-tracker.png)
 
 ## How to use it
 
