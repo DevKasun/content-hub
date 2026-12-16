@@ -7,6 +7,10 @@ struct DashboardView: View {
     @State private var contentSheet: ContentSheetTarget? = nil
 
     private var greeting: String {
+        // Keep the greeting in step with a forced `-OverviewPhase` scene (dev aid in LiveSkyBackground.swift).
+        if let forced = UserDefaults.standard.string(forKey: "OverviewPhase"), let p = DayPhase(rawValue: forced) {
+            return p == .morning ? "Good morning" : p == .afternoon ? "Good afternoon" : "Good evening"
+        }
         let hr = Calendar.current.component(.hour, from: Date())
         return hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening"
     }
