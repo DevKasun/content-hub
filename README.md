@@ -23,9 +23,19 @@ A native macOS app for planning content ideas, tracking them from pending to pub
 4. Add or remove brands from the sidebar (**＋ Add brand**, or the trash icon on a brand's page).
 5. Export a backup from **Backup & settings** now and then — your data only lives on this Mac.
 
+## Use it with AI agents (MCP)
+
+Content Hub has a built-in [MCP](https://modelcontextprotocol.io) server, so agents like Claude can read and edit your ideas, content, brand styles and prompts for you.
+
+1. Open **Backup & settings** and turn on **AI agent access (MCP)**.
+2. Click **Copy Claude Code command** and run it in a terminal, or **Copy JSON config** for other MCP clients.
+3. Ask your agent things like "add three video ideas for DevKasun" or "what's scheduled this week?".
+
+The server only listens on this Mac (`127.0.0.1`) and needs the token shown in settings. The app has to be open while agents use it.
+
 ## Install
 
-Requires macOS 14+ and Xcode.
+Requires macOS 26+ and Xcode 26.2+.
 
 ```bash
 git clone https://github.com/DevKasun/content-hub.git

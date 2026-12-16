@@ -12,13 +12,14 @@ struct BackupSettingsView: View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Backup & settings").font(.system(size: 24, weight: .bold)).foregroundStyle(Theme.text)
-                    Text("Your data is stored only on this device, in this app's own folder. Nothing is sent anywhere.").foregroundStyle(Theme.muted)
+                    Text("Your data is stored only on this device, in this app's own folder. Nothing is sent to the internet.").foregroundStyle(Theme.muted)
                 }
 
                 LazyVGrid(columns: [GridItem(.flexible(minimum: 300)), GridItem(.flexible(minimum: 300))], alignment: .leading, spacing: 14) {
                     backupCard
-                    appearanceCard
+                    AgentAccessCard(show: show)
                     offlineCard
+                    appearanceCard
                     eraseCard
                 }
             }
@@ -63,7 +64,7 @@ struct BackupSettingsView: View {
     private var offlineCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("📴 Working offline").font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.text)
-            Text("This is a native app with no network access. Everything is saved to this Mac the moment you make a change.")
+            Text("Content Hub never connects to the internet. Everything is saved to this Mac the moment you make a change. If you turn on AI agent access, it only accepts connections from this Mac.")
                 .foregroundStyle(Theme.muted)
             Text("Export a backup now and then in case you ever reinstall or move to another Mac.")
                 .font(.system(size: 12)).foregroundStyle(Theme.faint)
