@@ -24,10 +24,6 @@ struct DashboardView: View {
                 }
                 .shadow(color: .black.opacity(0.45), radius: 6, y: 1)
                 Spacer()
-                HStack(spacing: 8) {
-                    Button("💡 New idea") { ideaSheet = IdeaSheetTarget() }.buttonStyle(PillButtonStyle())
-                    Button("＋ New content") { contentSheet = ContentSheetTarget() }.buttonStyle(PillButtonStyle(primary: true))
-                }
             }
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 24) {
@@ -74,6 +70,13 @@ struct DashboardView: View {
             }
         }
         .environment(\.glassSurfaces, true)
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button("New idea", systemImage: "lightbulb") { ideaSheet = IdeaSheetTarget() }
+                Button("New content", systemImage: "plus") { contentSheet = ContentSheetTarget() }
+                    .buttonStyle(.glassProminent).tint(Theme.accent)
+            }
+        }
         .overviewWalkers()
         .sheet(item: $ideaSheet) { target in
             IdeaEditorView(target: target, onMakeContent: { contentSheet = ContentSheetTarget(contentId: $0.id) }).environmentObject(store)

@@ -26,13 +26,9 @@ struct ContentTrackerView: View {
                     Text("Move each piece from Pending to Published.").foregroundStyle(Theme.muted)
                 }
                 Spacer()
-                Button("＋ New content") {
-                    contentSheet = ContentSheetTarget(presetBrand: brandFilter == "all" ? "" : brandFilter)
-                }.buttonStyle(PillButtonStyle(primary: true))
             }
 
             FlowLayout(spacing: 8) {
-                SegmentedChips(options: [("board", "Board"), ("calendar", "Calendar"), ("list", "List"), ("brands", "By brand")], selection: $trackView)
                 DarkTextField(placeholder: "Search content…", text: $query).frame(width: 200)
                 if trackView != "brands" {
                     HStack(spacing: 6) {
@@ -65,6 +61,23 @@ struct ContentTrackerView: View {
                 BrandBoardView(query: query, onOpen: { contentSheet = ContentSheetTarget(contentId: $0) }, onAdd: { brand in
                     contentSheet = ContentSheetTarget(presetBrand: brand)
                 })
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Picker("View", selection: $trackView) {
+                    Text("Board").tag("board")
+                    Text("Calendar").tag("calendar")
+                    Text("List").tag("list")
+                    Text("By brand").tag("brands")
+                }
+                .pickerStyle(.segmented)
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Button("New content", systemImage: "plus") {
+                    contentSheet = ContentSheetTarget(presetBrand: brandFilter == "all" ? "" : brandFilter)
+                }
+                .buttonStyle(.glassProminent).tint(Theme.accent)
             }
         }
         .sheet(item: $contentSheet) { target in
