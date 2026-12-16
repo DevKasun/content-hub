@@ -86,9 +86,8 @@ struct ContentEditorView: View {
                     guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { nameError = true; return }
                     doSave()
                     dismiss()
-                }.buttonStyle(PillButtonStyle(primary: true))
+                }.buttonStyle(PillButtonStyle(primary: true)).keyboardShortcut(.defaultAction)
             }
-            .cardStyle(padding: 0)
 
             if let lightboxId {
                 LightboxOverlay(id: lightboxId) { self.lightboxId = nil }
