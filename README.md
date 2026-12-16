@@ -2,13 +2,14 @@
 
 ![Content Hub](docs/screenshots/banner.png)
 
-A native macOS app for planning content ideas, tracking them from pending to published, and keeping writing styles and prompts — across as many brands as you need. Everything is saved locally on your Mac. No account, no cloud, no network access at all.
+A native macOS app for planning content ideas, tracking them from pending to published, and keeping writing styles and prompts — across as many brands as you need. Everything is saved locally on your Mac. No account, no cloud, and it never connects to the internet. Built-in MCP support lets AI agents like Claude work with your content too.
 
 ## What it does
 
 - **Idea Basket** — drop ideas the moment you get them, tag them by brand and topic.
 - **Content Tracker** — a Kanban board (Pending → Working on it → Scheduled → Published), plus calendar and list views.
 - **Brands** — each brand gets its own page with its content, ideas, writing style, and saved prompts. Add or delete brands any time.
+- **AI agents (MCP)** — a built-in MCP server lets Claude and other agents add ideas, schedule content and follow your brand styles. [Set it up](#use-it-with-ai-agents-mcp).
 - **Backup** — export/import a single JSON file whenever you want a copy.
 
 ![Dashboard](docs/screenshots/dashboard.png)
