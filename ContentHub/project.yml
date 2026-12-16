@@ -25,7 +25,8 @@ targets:
       path: ContentHub/Info.plist
       properties:
         CFBundleDisplayName: Content Hub
-        CFBundleShortVersionString: "1.0"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSApplicationCategoryType: public.app-category.productivity
         NSHumanReadableCopyright: "DevKasun"
         NSPrincipalClass: NSApplication
