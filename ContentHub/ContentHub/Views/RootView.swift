@@ -7,7 +7,7 @@ enum Route: Hashable {
 
 struct RootView: View {
     @EnvironmentObject var store: AppStore
-    @State private var route: Route = .dashboard
+    @State private var route: Route = DebugLaunch.initialRoute
 
     var body: some View {
         NavigationSplitView {
@@ -121,5 +121,31 @@ enum RelativeDateText {
         let df = DateFormatter()
         df.dateStyle = .medium
         return df.string(from: date)
+    }
+}
+
+/// Debug builds only: launch arguments that open a given page and appearance, for screenshots.
+/// `-debug.route dashboard|ideas|tracker|backup|brand:<id>`, `-debug.appearance light|dark`.
+enum DebugLaunch {
+    static var initialRoute: Route {
+        #if DEBUG
+        switch UserDefaults.standard.string(forKey: "debug.route") ?? "" {
+        case "ideas": return .ideas
+        case "tracker": return .tracker
+        case "backup": return .backup
+        case let r where r.hasPrefix("brand:"): return .brand(String(r.dropFirst(6)))
+        default: return .dashboard
+        }
+        #else
+        return .dashboard
+        #endif
+    }
+
+    static var appearance: AppearanceMode? {
+        #if DEBUG
+        return UserDefaults.standard.string(forKey: "debug.appearance").flatMap(AppearanceMode.init(rawValue:))
+        #else
+        return nil
+        #endif
     }
 }

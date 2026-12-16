@@ -16,10 +16,11 @@ struct ContentHubApp: App {
             RootView()
                 .environmentObject(store)
                 .environmentObject(mcp)
-                .preferredColorScheme(AppearanceMode(setting: store.state.settings.theme).colorScheme)
+                .preferredColorScheme((DebugLaunch.appearance ?? AppearanceMode(setting: store.state.settings.theme)).colorScheme)
                 .frame(minWidth: 980, minHeight: 640)
         }
-        .windowResizability(.contentSize)
+        .defaultSize(width: 1440, height: 900)
+        .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) { }
         }
