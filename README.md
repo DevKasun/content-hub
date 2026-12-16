@@ -36,7 +36,7 @@ The server only listens on this Mac (`127.0.0.1`) and needs the token shown in s
 
 ## Install
 
-Requires macOS 26+ and Xcode 26.2+.
+Requires macOS 27+ and Xcode 27.3+.
 
 ```bash
 git clone https://github.com/DevKasun/content-hub.git

@@ -59,19 +59,11 @@ struct CardSurface: ViewModifier {
     @ViewBuilder func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         if glass {
-            if #available(macOS 26.0, *) {
-                content
-                    .background(Self.darkSlab, in: shape)
-                    .clipShape(shape)
-                    .glassEffect(.regular, in: shape)
-                    .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
-            } else {
-                content
-                    .background(Self.darkSlab, in: shape)
-                    .clipShape(shape)
-                    .overlay(shape.stroke(.white.opacity(0.12), lineWidth: 1))
-                    .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
-            }
+            content
+                .background(Self.darkSlab, in: shape)
+                .clipShape(shape)
+                .glassEffect(.regular, in: shape)
+                .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
         } else {
             content
                 .background(Theme.panel)
@@ -118,7 +110,7 @@ struct PillButtonStyle: ButtonStyle {
     @Environment(\.glassSurfaces) private var glass
 
     @ViewBuilder func makeBody(configuration: Configuration) -> some View {
-        if glass, #available(macOS 26.0, *) {
+        if glass {
             configuration.label
                 .font(.system(size: 13, weight: .medium))
                 .padding(.horizontal, 12).padding(.vertical, 7)
