@@ -139,33 +139,17 @@ extension View {
     }
 }
 
-struct PillButtonStyle: ButtonStyle {
+/// The app's standard button: system Liquid Glass. `primary` is the prominent, accent-tinted kind.
+/// A primitive style so it can hand the button to the system `.glass` / `.glassProminent` styles.
+struct PillButtonStyle: PrimitiveButtonStyle {
     var primary: Bool = false
-    @Environment(\.glassSurfaces) private var glass
 
     @ViewBuilder func makeBody(configuration: Configuration) -> some View {
-        if glass {
-            configuration.label
-                .font(.system(size: 13, weight: .medium))
-                .padding(.horizontal, 12).padding(.vertical, 7)
-                .foregroundStyle(primary ? .white : Theme.text)
-                .background(primary ? Theme.accent.opacity(0.9) : CardSurface.darkSlab, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .opacity(configuration.isPressed ? 0.85 : 1)
+        if primary {
+            Button(configuration).buttonStyle(.glassProminent).tint(Theme.accent)
         } else {
-            solidBody(configuration)
+            Button(configuration).buttonStyle(.glass)
         }
-    }
-
-    private func solidBody(_ configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 13, weight: .medium))
-            .padding(.horizontal, 12).padding(.vertical, 7)
-            .background(primary ? Theme.accent : Theme.panel)
-            .foregroundStyle(primary ? .white : Theme.text)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(primary ? .clear : Theme.border, lineWidth: 1))
-            .opacity(configuration.isPressed ? 0.8 : 1)
     }
 }
 

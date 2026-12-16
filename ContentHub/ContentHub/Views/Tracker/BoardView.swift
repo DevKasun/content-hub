@@ -36,7 +36,7 @@ struct BoardView: View {
 
             ForEach(items) { c in
                 ItemCardView(content: c, showBrand: brandFixed == nil, onOpen: { onOpen(c.id) })
-                    .draggable(c.id)
+                    .draggable(c.id) { DragCardPreview(content: c) }
             }
 
             Button("＋ Add") { onAdd(status) }

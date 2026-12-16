@@ -61,7 +61,7 @@ struct ContentCalendarView: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {
                     ForEach(undated) { c in
                         ItemCardView(content: c, showBrand: brandFixed == nil, onOpen: { onOpenExisting(c.id) })
-                            .draggable(c.id)
+                            .draggable(c.id) { DragCardPreview(content: c) }
                     }
                 }
             }

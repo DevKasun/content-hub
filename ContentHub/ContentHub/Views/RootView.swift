@@ -27,7 +27,6 @@ struct RootView: View {
             }
             .animation(.easeInOut(duration: 0.45), value: route == .dashboard)
         }
-        .background(Theme.bg)
     }
 
     @ViewBuilder private var detailView: some View {
