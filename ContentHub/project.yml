@@ -2,7 +2,12 @@ name: ContentHub
 options:
   bundleIdPrefix: com.devkasun
   deploymentTarget:
-    macOS: "14.0"
+    macOS: "26.0"
+
+packages:
+  MCP:
+    url: https://github.com/modelcontextprotocol/swift-sdk
+    exactVersion: 1.0.0-rc.2
 
 targets:
   ContentHub:
@@ -10,6 +15,9 @@ targets:
     platform: macOS
     sources:
       - path: ContentHub
+    dependencies:
+      - package: MCP
+        product: MCP
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.devkasun.contenthub
@@ -35,3 +43,4 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-write: true
+        com.apple.security.network.server: true
