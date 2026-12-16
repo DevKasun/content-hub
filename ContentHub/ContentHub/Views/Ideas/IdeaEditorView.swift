@@ -80,9 +80,8 @@ struct IdeaEditorView: View {
                 }.buttonStyle(PillButtonStyle())
                 Button("Save") {
                     if doSave() != nil { dismiss() } else { nameError = true }
-                }.buttonStyle(PillButtonStyle(primary: true))
+                }.buttonStyle(PillButtonStyle(primary: true)).keyboardShortcut(.defaultAction)
             }
-            .cardStyle(padding: 0)
 
             if let lightboxId {
                 LightboxOverlay(id: lightboxId) { self.lightboxId = nil }

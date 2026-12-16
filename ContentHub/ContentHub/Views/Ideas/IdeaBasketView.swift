@@ -33,9 +33,6 @@ struct IdeaBasketView: View {
                     Text("Catch every idea, tag the brand, and turn the good ones into content.").foregroundStyle(Theme.muted)
                 }
                 Spacer()
-                Button("＋ New idea") {
-                    ideaSheet = IdeaSheetTarget(presetBrand: brandFilter == "all" ? "" : brandFilter)
-                }.buttonStyle(PillButtonStyle(primary: true))
             }
 
             IdeaFilterBar(query: $query, brand: $brandFilter, used: $usedFilter, topic: $topicFilter)
@@ -54,6 +51,14 @@ struct IdeaBasketView: View {
                         IdeaCardView(idea: idea, onOpen: { ideaSheet = IdeaSheetTarget(ideaId: idea.id) }, onMakeContent: { contentSheet = ContentSheetTarget(contentId: $0.id) })
                     }
                 }
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("New idea", systemImage: "plus") {
+                    ideaSheet = IdeaSheetTarget(presetBrand: brandFilter == "all" ? "" : brandFilter)
+                }
+                .buttonStyle(.glassProminent).tint(Theme.accent)
             }
         }
         .sheet(item: $ideaSheet) { target in

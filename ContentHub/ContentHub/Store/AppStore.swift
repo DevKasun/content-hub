@@ -238,6 +238,12 @@ final class AppStore: ObservableObject {
         scheduleSave()
     }
 
+    // MARK: Appearance
+    func setAppearance(_ mode: AppearanceMode) {
+        state.settings.theme = mode.rawValue
+        scheduleSave()
+    }
+
     // MARK: Backup export / import (also reads the web app's backup JSON, same shape)
     func exportBackup() -> Data {
         state.lastBackup = ISO.now()

@@ -2,7 +2,7 @@
 
 ![Content Hub](docs/screenshots/banner.png)
 
-A native macOS app for planning content ideas, tracking them from pending to published, and keeping writing styles and prompts — across as many brands as you need. Everything is saved locally on your Mac. No account, no cloud, and it never connects to the internet. Built-in MCP support lets AI agents like Claude work with your content too.
+A native macOS 27 app, built with Liquid Glass, for planning content ideas, tracking them from pending to published, and keeping writing styles and prompts — across as many brands as you need. Everything is saved locally on your Mac. No account, no cloud, and it never connects to the internet. Built-in MCP support lets AI agents like Claude work with your content too.
 
 ## What it does
 
@@ -11,17 +11,18 @@ A native macOS app for planning content ideas, tracking them from pending to pub
 - **Brands** — each brand gets its own page with its content, ideas, writing style, and saved prompts. Add or delete brands any time.
 - **AI agents (MCP)** — a built-in MCP server lets Claude and other agents add ideas, schedule content and follow your brand styles. [Set it up](#use-it-with-ai-agents-mcp).
 - **Backup** — export/import a single JSON file whenever you want a copy.
+- **Light or dark** — follows your Mac's appearance, or pick Light or Dark in **Backup & settings**.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Overview in dark mode](docs/screenshots/dashboard.png)
 
-![Content Tracker](docs/screenshots/tracker.png)
+![Content Tracker in light mode](docs/screenshots/tracker.png)
 
 ## How to use it
 
 1. Open the app — the sidebar has **Overview**, **Idea Basket**, **Content Tracker**, your **Brands**, and **Backup & settings**.
-2. Capture an idea with **💡 New idea**, pick a brand and topic.
-3. Turn it into content with **＋ New content**, then drag its card across the board as you make progress.
-4. Add or remove brands from the sidebar (**＋ Add brand**, or the trash icon on a brand's page).
+2. Capture an idea with the **💡** button in the toolbar, pick a brand and topic.
+3. Turn it into content with the **＋** button in the toolbar, then drag its card across the board as you make progress.
+4. Add or remove brands from the sidebar (**＋ Add brand**, or the trash button in a brand page's toolbar).
 5. Export a backup from **Backup & settings** now and then — your data only lives on this Mac.
 
 ## Use it with AI agents (MCP)
@@ -36,7 +37,7 @@ The server only listens on this Mac (`127.0.0.1`) and needs the token shown in s
 
 ## Install
 
-Requires macOS 26+ and Xcode 26.2+.
+Requires macOS 27+ and Xcode 27.3+.
 
 ```bash
 git clone https://github.com/DevKasun/content-hub.git

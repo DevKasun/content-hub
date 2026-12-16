@@ -46,6 +46,19 @@ struct BrandPageView: View {
                 PromptsListView(brand: brand)
             }
         }
+        .toolbar {
+            if canDelete {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Delete brand", systemImage: "trash") { confirmDelete = true }
+                }
+                ToolbarSpacer(.fixed, placement: .primaryAction)
+            }
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button("New idea", systemImage: "lightbulb") { ideaSheet = IdeaSheetTarget(presetBrand: brand.id) }
+                Button("New content", systemImage: "plus") { contentSheet = ContentSheetTarget(presetBrand: brand.id) }
+                    .buttonStyle(.glassProminent).tint(Theme.accent)
+            }
+        }
         .sheet(item: $ideaSheet) { target in
             IdeaEditorView(target: target, onMakeContent: { contentSheet = ContentSheetTarget(contentId: $0.id) }).environmentObject(store)
         }
@@ -74,21 +87,6 @@ struct BrandPageView: View {
                 Text(brand.desc).foregroundStyle(.white.opacity(0.85))
             }
             Spacer()
-            HStack(spacing: 6) {
-                Button("💡 Idea") { ideaSheet = IdeaSheetTarget(presetBrand: brand.id) }
-                    .buttonStyle(.plain).font(.system(size: 13)).padding(.horizontal, 12).padding(.vertical, 7)
-                    .background(Color.white.opacity(0.18)).foregroundStyle(.white).clipShape(RoundedRectangle(cornerRadius: 8))
-                Button("＋ Content") { contentSheet = ContentSheetTarget(presetBrand: brand.id) }
-                    .buttonStyle(.plain).font(.system(size: 13, weight: .semibold)).padding(.horizontal, 12).padding(.vertical, 7)
-                    .background(Color.white).foregroundStyle(Color.black).clipShape(RoundedRectangle(cornerRadius: 8))
-                if canDelete {
-                    Button { confirmDelete = true } label: {
-                        Image(systemName: "trash").font(.system(size: 13))
-                    }
-                    .buttonStyle(.plain).padding(.horizontal, 10).padding(.vertical, 7)
-                    .background(Color.white.opacity(0.18)).foregroundStyle(.white).clipShape(RoundedRectangle(cornerRadius: 8))
-                }
-            }
         }
         .padding(20)
         .background(LinearGradient(colors: brand.gradientColors, startPoint: .topLeading, endPoint: .bottomTrailing))

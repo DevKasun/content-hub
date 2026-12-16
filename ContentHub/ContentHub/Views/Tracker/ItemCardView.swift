@@ -39,3 +39,21 @@ struct ItemCardView: View {
         .onTapGesture { onOpen() }
     }
 }
+
+/// What follows the pointer while a content card is dragged: a small Liquid Glass card.
+/// Needs no store, because drag previews render outside the view's environment.
+struct DragCardPreview: View {
+    let content: ContentItem
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Circle().fill(Brand.byID(content.brand)?.color ?? Theme.faint).frame(width: 8, height: 8)
+            Text(content.name.isEmpty ? "Untitled" : content.name)
+                .font(.system(size: 13.5, weight: .semibold))
+                .lineLimit(2)
+        }
+        .padding(12)
+        .frame(width: 220, alignment: .leading)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+}

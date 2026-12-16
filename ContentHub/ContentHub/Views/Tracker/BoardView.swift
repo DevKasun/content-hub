@@ -11,13 +11,23 @@ struct BoardView: View {
 
     private let columns = [GridItem(.flexible(minimum: 240)), GridItem(.flexible(minimum: 240)), GridItem(.flexible(minimum: 240)), GridItem(.flexible(minimum: 240))]
 
+    private static let minBoardWidth: CGFloat = 4 * 240 + 3 * 14
+
+    private var grid: some View {
+        LazyVGrid(columns: columns, alignment: .leading, spacing: 14) {
+            ForEach(ContentStatus.allCases) { status in
+                column(status)
+            }
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            LazyVGrid(columns: columns, alignment: .leading, spacing: 14) {
-                ForEach(ContentStatus.allCases) { status in
-                    column(status)
-                }
+            // Four columns need ~1,000pt; in a narrower window scroll sideways instead of squeezing the sidebar.
+            ScrollView(.horizontal) {
+                grid.containerRelativeFrame(.horizontal) { width, _ in max(width, Self.minBoardWidth) }
             }
+            .scrollBounceBehavior(.basedOnSize)
             Text("Drag cards between columns to change their status.")
                 .font(.system(size: 12)).foregroundStyle(Theme.faint)
         }
@@ -36,7 +46,7 @@ struct BoardView: View {
 
             ForEach(items) { c in
                 ItemCardView(content: c, showBrand: brandFixed == nil, onOpen: { onOpen(c.id) })
-                    .draggable(c.id)
+                    .draggable(c.id) { DragCardPreview(content: c) }
             }
 
             Button("＋ Add") { onAdd(status) }

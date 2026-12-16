@@ -42,8 +42,7 @@ struct BrandEditorView: View {
                     hex: color.hexString
                 )
                 dismiss()
-            }.buttonStyle(PillButtonStyle(primary: true))
+            }.buttonStyle(PillButtonStyle(primary: true)).keyboardShortcut(.defaultAction)
         }
-        .cardStyle(padding: 0)
     }
 }

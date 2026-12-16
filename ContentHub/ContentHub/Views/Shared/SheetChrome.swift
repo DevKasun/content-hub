@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Mirrors the web app's modal() helper: a titled card with a scrolling body and a footer row.
+/// The frame of every editor sheet: a title row with a close button, a scrolling body and a footer row.
+/// It draws no background of its own, so the system sheet's material and glass show through.
 struct SheetChrome<Body: View, Footer: View>: View {
     let title: String
     var wide: Bool = false
@@ -13,18 +14,15 @@ struct SheetChrome<Body: View, Footer: View>: View {
             HStack {
                 Text(title).font(.system(size: 17, weight: .semibold))
                 Spacer()
-                Button(action: onClose) {
-                    Image(systemName: "xmark").font(.system(size: 11, weight: .bold))
-                        .frame(width: 24, height: 24)
-                }
-                .buttonStyle(.plain)
-                .background(Theme.panel2)
-                .clipShape(Circle())
+                Button("Close", systemImage: "xmark", action: onClose)
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .keyboardShortcut(.cancelAction)
             }
             .padding(16)
-            .background(Theme.panel)
 
-            Divider().overlay(Theme.border)
+            Divider()
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -32,20 +30,16 @@ struct SheetChrome<Body: View, Footer: View>: View {
                 }
                 .padding(18)
             }
-            .background(Theme.panel)
 
-            Divider().overlay(Theme.border)
+            Divider()
 
             HStack(spacing: 8) {
                 footer
             }
             .padding(14)
-            .background(Theme.panel)
         }
         .frame(width: wide ? 760 : 560)
         .frame(maxHeight: 680)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.border, lineWidth: 1))
     }
 }
 

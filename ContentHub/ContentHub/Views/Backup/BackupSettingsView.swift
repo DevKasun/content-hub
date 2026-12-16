@@ -56,7 +56,13 @@ struct BackupSettingsView: View {
     private var appearanceCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("🎨 Appearance").font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.text)
-            Text("Content Hub keeps the dark look from the web app on every Mac.").foregroundStyle(Theme.muted)
+            Text("Choose how Content Hub looks. System follows your Mac's setting.").foregroundStyle(Theme.muted)
+            Picker("Appearance", selection: Binding(
+                get: { AppearanceMode(setting: store.state.settings.theme) },
+                set: { store.setAppearance($0) })) {
+                ForEach(AppearanceMode.allCases) { Text($0.label).tag($0) }
+            }
+            .pickerStyle(.segmented).labelsHidden().frame(maxWidth: 280)
         }
         .cardStyle()
     }

@@ -46,9 +46,8 @@ struct PromptEditorView: View {
                 p.body = body_
                 store.upsertPrompt(brand: target.brandId, prompt: p)
                 dismiss()
-            }.buttonStyle(PillButtonStyle(primary: true))
+            }.buttonStyle(PillButtonStyle(primary: true)).keyboardShortcut(.defaultAction)
         }
-        .cardStyle(padding: 0)
         .onAppear(perform: load)
     }
 

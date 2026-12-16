@@ -2,7 +2,7 @@ name: ContentHub
 options:
   bundleIdPrefix: com.devkasun
   deploymentTarget:
-    macOS: "26.0"
+    macOS: "27.0"
 
 packages:
   MCP:

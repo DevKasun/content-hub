@@ -43,10 +43,10 @@ struct IdeaCardView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal, 9).padding(.vertical, 2)
-                .background(idea.used ? Color(hex: "#0f2a22") : .clear)
-                .foregroundStyle(idea.used ? Color(hex: "#34d399") : Theme.muted)
+                .background(idea.used ? Color(light: "#e3f6ee", dark: "#0f2a22") : .clear)
+                .foregroundStyle(idea.used ? Color(light: "#047857", dark: "#34d399") : Theme.muted)
                 .clipShape(Capsule())
-                .overlay(Capsule().stroke(idea.used ? Color(hex: "#14532d") : Theme.border, lineWidth: 1))
+                .overlay(Capsule().stroke(idea.used ? Color(light: "#a7e3c9", dark: "#14532d") : Theme.border, lineWidth: 1))
 
                 Spacer()
                 if linkedCount > 0 {
