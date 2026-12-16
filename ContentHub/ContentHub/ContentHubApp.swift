@@ -16,7 +16,7 @@ struct ContentHubApp: App {
             RootView()
                 .environmentObject(store)
                 .environmentObject(mcp)
-                .preferredColorScheme(.dark) // the app keeps the web app's dark look
+                .preferredColorScheme(AppearanceMode(setting: store.state.settings.theme).colorScheme)
                 .frame(minWidth: 980, minHeight: 640)
         }
         .windowResizability(.contentSize)
